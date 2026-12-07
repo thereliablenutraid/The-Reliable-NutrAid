@@ -725,7 +725,13 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
         <div class="mute" style="font-size:.88rem;margin-top:-6px">Add at least one: phone or email. Adding both helps us reach you.</div>
         <label for="b-time">Preferred time<select id="b-time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label>
         <div class="mute" style="font-size:.88rem">Please do not enter detailed medical information here. Your doctor or dietitian will ask for it in your consultation.</div>
-        <label class="ck" for="b-consent" style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="b-consent" style="width:auto;margin-top:5px"><span>I agree that The Reliable NutrAid may contact me about this request.</span></label>
+        <div class="sub on" id="b-fee" hidden><b>Consultation fee</b><div class="mute" style="font-size:.88rem;font-weight:400">Pay the fee, then add a picture of the receipt. We check the payment, approve your request and start your consultation.</div>
+          <div><div style="font-weight:600;margin-bottom:6px">Paying from</div><div class="chips" id="b-paywhere"><label><input type="radio" name="b-pay" value="Pakistan"> Pakistan</label><label><input type="radio" name="b-pay" value="India"> India</label><label><input type="radio" name="b-pay" value="UAE"> UAE</label><label><input type="radio" name="b-pay" value="Other"> Other country</label></div></div>
+          <div style="font:600 1.7rem/1.1 var(--fh,inherit)" id="b-feeamt"></div>
+          <div id="b-acct" style="background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:.95rem;line-height:1.5">Choose where you are paying from to see the fee in your currency and the account details.</div>
+          <div><div style="font-weight:600;margin-bottom:6px">Picture of the payment receipt</div><label class="btn ghost sm" style="width:fit-content;cursor:pointer"><span id="b-rctxt">Add receipt picture</span><input type="file" id="b-rc" accept="image/*,.pdf,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0"></label><div class="mute" id="b-rcname" style="font-size:.88rem;margin-top:6px;overflow-wrap:anywhere">A clear photo or screenshot (JPG, PNG) or a PDF, up to 10 MB.</div></div>
+        </div>
+        <label class="ck" for="b-consent" style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="b-consent" style="width:auto;margin-top:5px"><span>I agree that The Reliable NutrAid may contact me about this request<span id="b-feeagree"></span>.</span></label>
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="b-web">Leave this empty<input id="b-web" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn" type="submit" id="b-send">Request a consultation</button>
         <div id="formmsg" role="status"></div>
@@ -734,7 +740,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
     <div class="side">
       <div class="box rv"><h3>Prefer to write to us?</h3><p class="mute">Email us to book or ask a question.</p>
         <div class="copy"><code id="mail">thereliablenutraid.info@trnorg.com</code><button class="btn ghost sm" id="copy">Copy</button></div></div>
-      <div class="box rv"><h3>What happens next</h3><ul class="checklist"><li>Our team reads your request</li><li>We match you with a doctor, dietitian or both</li><li>We contact you to confirm a time</li></ul></div>
+      <div class="box rv"><h3>What happens next</h3><ul class="checklist"><li>Our team reads your request and checks your payment</li><li>We approve your request and match you with a doctor, dietitian or both</li><li>We contact you to confirm a time and start your consultation</li></ul></div>
       <div class="note rv"><b>Not for emergencies.</b> If you feel very unwell, contact your local emergency services.</div>
     </div>
   </div>
@@ -905,6 +911,15 @@ const ENDPOINT='https://crm.trnorg.com/api/v1/public/enquiries',LIVE=location.ho
 const BLK={'Sports and fitness nutrition':'sports','Newborns and children':'child','Teenagers':'child','Women and pregnancy':'pregnancy','Diabetes and hormones':'diabetes','Kidney health':'kidney','Heart health':'heart','Weight and body composition':'weight','Digestive health':'gut'};
 function blk(){const k='';document.querySelectorAll('#bookform .sub[data-for]').forEach(x=>x.classList.toggle('on',x.dataset.for===k))}
 function whoUi(){const o=$('#b-age').value==='Someone else';$('#b-other').classList.toggle('on',o);document.querySelector('label[for="b-name"]').firstChild.textContent=o?'Your full name':'Full name';$('#o-relo-w').style.display=(o&&$('#o-rel').value==='Other')?'block':'none';$('#b-regnote').textContent=o?'These are the patient’s details. Only the care team sees them.':'These help us register you. Only the care team sees them.'}
+/* consultation fee: set in the CRM, shown in the visitor's currency; the receipt picture goes with the request */
+let FEE={on:false,fees:{},accounts:{}},RC=null;
+const payWhere=()=>(document.querySelector('input[name="b-pay"]:checked')||{}).value||'';
+function feeUi(){$('#b-fee').hidden=!FEE.on;if(!FEE.on){$('#b-feeagree').textContent='';return}const c=payWhere(),f=FEE.fees[c]||FEE.fees.Pakistan||'';
+  $('#b-feeamt').textContent=c?f:'From '+(FEE.fees.Pakistan||'');$('#b-feeagree').textContent=', and I understand the consultation fee'+(f?' of '+f:'')+' is paid before my consultation';
+  const a=(FEE.accounts||{})[c];$('#b-acct').innerHTML=!c?'Choose where you are paying from to see the fee in your currency and the account details.':`<b style="display:block;margin-bottom:4px">Pay ${esc(f)}</b>`+(a?esc(a).replace(/\n/g,'<br>'):'For the account details, message us on WhatsApp <a href="https://wa.me/923254664221" target="_blank" rel="noopener">+92 325 466 4221</a>.')}
+document.querySelectorAll('input[name="b-pay"]').forEach(x=>x.addEventListener('change',feeUi));
+$('#b-rc').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){$('#b-rcname').textContent='That file is larger than 10 MB. Please add a smaller picture.';return}RC=f;$('#b-rcname').textContent='Added: '+f.name;$('#b-rctxt').textContent='Change receipt picture'});
+fetch('https://crm.trnorg.com/api/v1/public/consult-fee').then(r=>r.ok?r.json():null).then(j=>{if(j){FEE=j;feeUi()}}).catch(()=>{});
 $('#b-area').addEventListener('change',blk);$('#b-age').addEventListener('change',whoUi);$('#o-rel').addEventListener('change',whoUi);blk();whoUi();
 $('#bookform').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -918,6 +933,8 @@ $('#bookform').addEventListener('submit',async e=>{
   if(!ph&&!em)return warn('Please add a phone number or an email so we can reach you.');
   if(ph&&ph.replace(/\D/g,'').length<7)return warn('That phone number looks too short.');
   if(em&&!/^\S+@\S+\.\S+$/.test(em))return warn('That email does not look right.');
+  if(FEE.on&&!payWhere())return warn('Please choose where you are paying the consultation fee from.');
+  if(FEE.on&&!RC)return warn('Please add a picture of your payment receipt.');
   if(!$('#b-consent').checked)return warn('Please tick the box to agree that we may contact you.');
   const area=$('#b-area').value,how=$('#b-how').value,tm=$('#b-time').value;
   const det={},ans={};
@@ -928,12 +945,15 @@ $('#bookform').addEventListener('submit',async e=>{
   const ec=[$('#d-ecn').value.trim(),$('#d-ecp').value.trim()].filter(Boolean).join(', ');if(ec)det.emergency=ec;
   if(other){det.guardian=you;det.relation=$('#o-rel').value==='Other'&&$('#o-relo').value.trim()?'Other: '+$('#o-relo').value.trim():$('#o-rel').value}
   const contact=[ph,em].filter(Boolean).join(' | ');
-  const ok=()=>{m.innerHTML=`<div class="confirm"><span class="tag">${LIVE?'Sent':'Preview'}</span><b>Thank you, ${esc(you)}.</b><p>${LIVE?'Our care team has your request':'On the live website the care team receives your request'}. We will match you with the right doctor or dietitian (${esc(area)}, ${esc($('#b-service').value.toLowerCase())}) and contact you by ${esc(how.toLowerCase())} for a ${esc(tm.toLowerCase())} appointment.</p>${LIVE?'':'<p class="mute" style="font-size:.9rem">This is a preview: nothing was sent.</p>'}</div>`;$('#bookform').reset();blk();whoUi()};
+  const ok=()=>{m.innerHTML=`<div class="confirm"><span class="tag">${LIVE?'Sent':'Preview'}</span><b>Thank you, ${esc(you)}.</b><p>${LIVE?'Our care team has your request':'On the live website the care team receives your request'}. ${FEE.on?' We will check your payment and approve your request.':''} We will match you with the right doctor or dietitian (${esc(area||'any area')}, ${esc($('#b-service').value.toLowerCase())}) and contact you by ${esc(how.toLowerCase())} for a ${esc(tm.toLowerCase())} appointment.</p>${LIVE?'':'<p class="mute" style="font-size:.9rem">This is a preview: nothing was sent.</p>'}</div>`;$('#bookform').reset();RC=null;$('#b-rctxt').textContent='Add receipt picture';$('#b-rcname').textContent='A clear photo or screenshot (JPG, PNG) or a PDF, up to 10 MB.';blk();whoUi();feeUi()};
   if(!LIVE)return ok();
   btn.disabled=true;btn.textContent='Sending…';warn('Sending your request. The first one can take up to a minute while our system wakes up.');
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),90000);
   try{
-    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:JSON.stringify({name:pn,who:other?'Someone else':'Myself (adult)',service:$('#b-service').value,area,note:$('#b-note').value.trim(),how,contact,time:tm,consent:true,details:det,website:$('#b-web').value,ms:Date.now()-T0})});
+    const payload=JSON.stringify({name:pn,who:other?'Someone else':'Myself (adult)',service:$('#b-service').value,area,note:$('#b-note').value.trim(),how,contact,time:tm,consent:true,details:det,website:$('#b-web').value,ms:Date.now()-T0});
+    let r;
+    if(FEE.on){const fd=new FormData();fd.append('data',payload);fd.append('pay_country',payWhere());fd.append('receipt',RC,RC.name);r=await fetch(ENDPOINT+'/paid',{method:'POST',signal:ctl.signal,body:fd})}
+    else r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:payload});
     if(r.ok)ok();else{let d='';try{d=(await r.json()).detail}catch(_){}warn(typeof d==='string'&&d?esc(d):'We could not send your request. Please email thereliablenutraid.info@trnorg.com.')}
   }catch(err){warn('We could not send your request. Please email thereliablenutraid.info@trnorg.com.')}
   clearTimeout(to);btn.disabled=false;btn.textContent='Request a consultation';
