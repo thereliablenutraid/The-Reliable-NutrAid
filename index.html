@@ -134,6 +134,26 @@ nav.main button[aria-current="page"]{color:var(--ink);background:var(--surface2)
 form.book{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:16px}
 .sub{display:none;gap:14px;padding:18px;border:1px dashed var(--line);border-radius:16px}.sub.on{display:grid}.sub>b{color:var(--ink)}.chips{display:flex;flex-wrap:wrap;gap:8px 10px}.chips label{display:inline-flex;align-items:center;gap:8px;font-weight:400;padding:8px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer}.chips input{width:auto;margin:0}
 .f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+/* v365: on a computer the booking page uses the width — a wider page, a slimmer side column, and the form in four columns */
+@media (min-width:1100px){
+  #v-book>.wrap{max-width:1440px}
+  #v-book .formgrid{grid-template-columns:minmax(0,3fr) minmax(260px,1fr)}
+  #bookform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 18px;align-items:end}
+  #bookform>*{grid-column:1/-1}
+  #bookform>label[for=b-service]{grid-column:span 2}
+  #bookform>.f2:first-of-type{grid-column:span 2}
+  #b-contact.on,#b-reg.on{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+  #b-contact>*,#b-reg>*{grid-column:1/-1}
+  #b-contact>.f2,#b-reg>.f2{display:contents}
+  #b-contact>div:first-of-type{grid-column:span 4}
+  #b-reg>label[for=d-ref],#b-reg>label[for=d-alg]{grid-column:span 2}
+  #b-reg>label[for=d-foodo]{grid-column:span 2}
+  #b-reg>div:has(.b-food){grid-column:span 2}
+  #bookform>label[for=b-note]{grid-column:span 2}
+  #bookform>label[for=b-note]+div{grid-column:span 2;align-self:center}
+  #bookform>#b-fee.on{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
 input,select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;width:100%;font-weight:400}
 textarea{min-height:92px;resize:vertical}
@@ -713,6 +733,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
           <label for="b-name">Full name<input id="b-name" autocomplete="name" required></label>
           <label for="b-age">Who is the consultation for?<select id="b-age"><option>Myself (adult)</option><option>Someone else</option></select></label>
         </div>
+        <div class="b-rsnw"><div style="font-weight:600;font-size:.92rem;margin-bottom:6px">Reason for the consultation <span class="mute" style="font-weight:400;font-size:.82rem">tap all that apply</span></div><div class="chips" id="b-rsns"><label><input type="checkbox" class="b-rsn" value="Diabetes or blood sugar"><span>Diabetes or blood sugar</span></label><label><input type="checkbox" class="b-rsn" value="Weight loss"><span>Weight loss</span></label><label><input type="checkbox" class="b-rsn" value="Weight gain"><span>Weight gain</span></label><label><input type="checkbox" class="b-rsn" value="PMOS or hormones"><span>PMOS or hormones</span></label><label><input type="checkbox" class="b-rsn" value="Thyroid"><span>Thyroid</span></label><label><input type="checkbox" class="b-rsn" value="Kidney health"><span>Kidney health</span></label><label><input type="checkbox" class="b-rsn" value="Heart, cholesterol or blood pressure"><span>Heart, cholesterol or blood pressure</span></label><label><input type="checkbox" class="b-rsn" value="Fatty liver or liver health"><span>Fatty liver or liver health</span></label><label><input type="checkbox" class="b-rsn" value="Digestion (bloating, IBS, reflux, constipation)"><span>Digestion (bloating, IBS, reflux, constipation)</span></label><label><input type="checkbox" class="b-rsn" value="Pregnancy or breastfeeding"><span>Pregnancy or breastfeeding</span></label><label><input type="checkbox" class="b-rsn" value="Child or teen nutrition"><span>Child or teen nutrition</span></label><label><input type="checkbox" class="b-rsn" value="Sports nutrition"><span>Sports nutrition</span></label><label><input type="checkbox" class="b-rsn" value="Food allergies or intolerances"><span>Food allergies or intolerances</span></label><label><input type="checkbox" class="b-rsn" value="Cancer nutrition"><span>Cancer nutrition</span></label><label><input type="checkbox" class="b-rsn" value="Healthy eating and lifestyle"><span>Healthy eating and lifestyle</span></label><label><input type="checkbox" class="b-rsn" value="Something else"><span>Something else</span></label></div></div>
         <div class="sub on" id="b-contact"><b>How we reach you</b>
           <div><div style="font-weight:600;font-size:.92rem;margin-bottom:6px">Your country</div><div class="chips" id="b-cty"><label><input type="radio" name="b-cty" value="Pakistan"> Pakistan</label><label><input type="radio" name="b-cty" value="India"> India</label><label><input type="radio" name="b-cty" value="UAE"> UAE</label><label><input type="radio" name="b-cty" value="Other"> Other country</label></div>
           <div id="b-ocw" hidden style="margin-top:8px"><label for="b-oc">Which country?<select id="b-oc"><option value="">Choose your country</option></select></label></div></div>
@@ -720,11 +741,11 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
             <label for="b-phone">Phone / WhatsApp number<input id="b-phone" type="tel" autocomplete="tel" placeholder="Choose your country first"></label>
             <label for="b-email">Email<input id="b-email" type="email" autocomplete="email"></label>
           </div>
-          <div class="mute" id="b-phint" style="font-size:.85rem;margin-top:-6px">Choose your country and the code is filled in for you (+92, +91, +971 …). Add at least a phone number or an email.</div>
           <div class="f2">
             <label for="b-how">Best way to reach you<select id="b-how"><option>WhatsApp</option><option>Phone call</option><option>Email</option></select></label>
             <label for="b-time">Preferred time<select id="b-time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label>
           </div>
+          <div class="mute" id="b-phint" style="font-size:.85rem;margin-top:-4px">Choose your country and the code is filled in for you (+92, +91, +971 …). Add at least a phone number or an email.</div>
         </div>
         <div class="sub" id="b-other"><b>About the patient</b><div class="mute" style="font-size:.88rem;font-weight:400">The name above is yours. Please tell us who the patient is. The details below are the patient's.</div><div class="f2"><label for="o-name">Patient's full name<input id="o-name" autocomplete="off" ></label><label for="o-rel">Who is the patient to you?<select id="o-rel" ><option value="">Select</option><option>My child</option><option>My spouse or partner</option><option>My mother</option><option>My father</option><option>My brother or sister</option><option>Another relative</option><option>Someone I care for</option><option>A friend</option><option>Other</option></select></label></div><div id="o-relo-w" style="display:none"><label for="o-relo">Please tell us how you are related<input id="o-relo"  ></label></div></div>
         <input type="hidden" id="b-area" value="">
@@ -933,8 +954,9 @@ $('#b-oc').insertAdjacentHTML('beforeend',OTHERS.map(([n,c])=>`<option value="${
 const cty=()=>(document.querySelector('input[name="b-cty"]:checked')||{}).value||'';
 const ctyName=()=>cty()==='Other'?$('#b-oc').value:cty();
 const ctyCode=()=>cty()==='Other'?(OCODE[$('#b-oc').value]||''):PCODE[cty()]||'';
-function phoneErr(v){let p=(v||'').replace(/[\s\-()]/g,'');if(p.startsWith('00'))p='+'+p.slice(2);const code=ctyCode();
-  if(!/^\+\d{8,15}$/.test(p))return 'Write the phone number with the country code, starting with '+(code||'+')+'.';
+function phoneErr(v){let p=(v||'').replace(/[\s\-()]/g,'');if(p.startsWith('00'))p='+'+p.slice(2);const code=ctyCode(),ex=PEX[cty()]||((code||'+92')+' 300 1234567');
+  if(!p.startsWith('+'))return 'This phone number is incorrect: it must start with your country code. Please write it like this: '+ex+' (not 0300…).';
+  if(!/^\+\d{8,15}$/.test(p))return 'This phone number is incorrect. Please write it with the country code, like this: '+ex+'.';
   if(code&&!p.startsWith(code))return 'For '+ctyName()+', the phone number must start with '+code+'.';return ''}
 function ctyUi(){const c=cty();$('#b-ocw').hidden=c!=='Other';const code=ctyCode(),inp=$('#b-phone'),v=inp.value.trim();
   inp.placeholder=code?(PEX[c]||code+' …'):'Choose your country first';$('#b-phint').textContent=code?'Example: '+(PEX[c]||code+' followed by your number')+'. Add at least a phone number or an email.':(c==='Other'?'Choose your country from the list.':'Choose your country and the code is filled in for you (+92, +91, +971 …). Add at least a phone number or an email.');
@@ -943,6 +965,8 @@ function ctyUi(){const c=cty();$('#b-ocw').hidden=c!=='Other';const code=ctyCode
     if(k&&k!==code)inp.value=code+' '+v.replace(/\s/g,'').slice(k.length);else if(!v.startsWith('+')&&!v.startsWith('00'))inp.value=code+' '+v.replace(/^0+/,'')}}
   if(ctyName())$('#d-country').value=ctyName();
   const pw=document.querySelector(`input[name="b-pay"][value="${['Pakistan','India','UAE'].includes(c)?c:'Other'}"]`);if(c&&pw&&!payWhere()){pw.checked=true;if(typeof feeUi==='function')feeUi()}}
+/* warn right under the box when the number does not start with a country code (e.g. 0300…) */
+$('#b-phone').addEventListener('blur',()=>{const v=$('#b-phone').value.trim(),h=$('#b-phint');if(v&&!/^\+\d{1,4}\s?$/.test(v)){const e=!/^(\+|00)/.test(v.replace(/\s/g,''))?'This phone number is incorrect: it must start with a country code such as +92, +91 or +971. Please write it like this: '+(PEX[cty()]||'+92 300 1234567')+' (not 0300…).':(cty()?phoneErr(v):'');if(e){h.textContent=e;h.style.color='#ff8a7a';$('#b-phone').style.borderColor='#ff8a7a';return}}h.style.color='';$('#b-phone').style.borderColor='';ctyUi()});
 document.querySelectorAll('input[name="b-cty"]').forEach(x=>x.addEventListener('change',ctyUi));$('#b-oc').addEventListener('change',ctyUi);
 /* emergency contact phone: the code is put in when they start typing (their own country's code; they can change it) */
 $('#d-ecp').addEventListener('focus',e=>{const code=ctyCode();if(code&&!e.target.value.trim())e.target.value=code+' '});
@@ -961,26 +985,29 @@ $('#bookform').addEventListener('submit',async e=>{
   e.preventDefault();
   const you=$('#b-name').value.trim(),ph=$('#b-phone').value.trim(),em=$('#b-email').value.trim(),m=$('#formmsg'),btn=$('#b-send'),other=$('#b-age').value==='Someone else';
   const warn=t=>m.innerHTML=`<div class="note" role="alert">${t}</div>`;
+  if(ph&&!/^(\+|00)/.test(ph.replace(/\s/g,''))){$('#b-phone').focus();return warn('This phone number is incorrect: it must start with a country code such as +92, +91 or +971. Please write it like this: +92 300 1234567 (not 0300…).')}
   const pn=other?$('#o-name').value.trim():you;
   if(!you)return warn('Please add your full name.');
   if(other&&!pn)return warn('Please add the patient’s full name.');
   if(other&&!$('#o-rel').value)return warn('Please tell us who the patient is to you.');
   if(!$('#d-dob').value)return warn('Please add the date of birth.');
   if(!ph&&!em)return warn('Please add a phone number or an email so we can reach you.');
+  if(ph&&!/^(\+|00)/.test(ph.replace(/\s/g,'')))return warn('This phone number is incorrect: it must start with a country code such as +92, +91 or +971. Please write it like this: +92 300 1234567 (not 0300…).');
   if(ph&&!cty())return warn('Please choose your country, so we know your phone code.');
   if(ph&&cty()==='Other'&&!$('#b-oc').value)return warn('Please choose your country from the list.');
   if(ph&&phoneErr(ph))return warn(phoneErr(ph));
-  {const ec=$('#d-ecp').value.trim();if(ec&&!/^(\+|00)\d[\d\s\-()]{6,}$/.test(ec))return warn('Write the emergency contact phone with its country code, e.g. +92 300 1234567.')}
+  {const ec=$('#d-ecp').value.trim();if(ec&&!/^(\+|00)\d[\d\s\-()]{6,}$/.test(ec))return warn('The emergency contact phone is incorrect: it must start with a country code. Please write it like this: +92 300 1234567 (not 0300…).')}
   if(em&&!/^\S+@\S+\.\S+$/.test(em))return warn('That email does not look right.');
   if(FEE.on&&!payWhere())return warn('Please choose where you are paying the consultation fee from.');
   if(FEE.on&&!RC)return warn('Please add a picture of your payment receipt.');
   if(!$('#b-consent').checked)return warn('Please tick the box to agree that we may contact you.');
-  const area=$('#b-area').value,how=$('#b-how').value,tm=$('#b-time').value;
+  const rsn=[...document.querySelectorAll('.b-rsn:checked')].map(x=>x.value);if(!rsn.length)return warn('Please tap at least one reason for the consultation.');
+  const area=rsn.join(', ').slice(0,80),how=$('#b-how').value,tm=$('#b-time').value;
   const det={},ans={};
   document.querySelectorAll('#bookform [data-d]').forEach(x=>{if(x.value&&x.value.trim())det[x.dataset.d]=x.value.trim()});
   document.querySelectorAll('#bookform .sub.on[data-for] [data-a]').forEach(x=>{if(x.value&&x.value.trim())ans[x.dataset.a]=x.value.trim()});
   if(Object.keys(ans).length)det.answers=ans;
-  const fp=[...document.querySelectorAll('#bookform .b-food:checked')].map(x=>x.value);if($('#d-foodo').value.trim())fp.push($('#d-foodo').value.trim());if(fp.length)det.food_pref=fp.join(', ').slice(0,120);
+  const fp=[...document.querySelectorAll('#bookform .b-food:checked')].map(x=>x.value);if($('#d-foodo').value.trim())fp.push($('#d-foodo').value.trim());if(fp.length)det.food_pref=fp.join(', ').slice(0,120);{const rs=[...document.querySelectorAll('.b-rsn:checked')].map(x=>x.value);if(rs.length)det.reasons=rs.join(', ').slice(0,400)}
   const ec=[$('#d-ecn').value.trim(),$('#d-ecp').value.trim()].filter(Boolean).join(', ');if(ec)det.emergency=ec;
   if(other){det.guardian=you;det.relation=$('#o-rel').value==='Other'&&$('#o-relo').value.trim()?'Other: '+$('#o-relo').value.trim():$('#o-rel').value}
   const contact=[ph,em].filter(Boolean).join(' | ');
