@@ -481,6 +481,16 @@ footer .script{color:var(--mint)}
 .asec-h h2{font-size:1.5rem;display:flex;gap:10px;align-items:center}
 .asec-h h2 i{font-style:normal;font-size:.8rem;font-weight:700;letter-spacing:.04em;background:var(--tc,var(--navy));color:var(--tcc,var(--navy-ink));border-radius:999px;padding:3px 11px}
 .asec-h p{color:var(--mute);font-size:.95rem;max-width:46em;margin:0}
+/* v368: the single 9-month course on the Academy page */
+.course9{display:grid;gap:18px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:22px;background:var(--surface);max-width:1000px;margin:8px auto 28px}
+.c9-tag{display:inline-block;background:#e04038;color:#fff;font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.course9 h2{margin:0 0 8px}
+.c9-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.c9-facts>div{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:var(--bg)}
+.c9-path{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px}.c9-path>div{display:grid;gap:4px;padding:14px;border-radius:14px;color:#fff}
+.c9-path>div:nth-child(1){background:#e04038}.c9-path>div:nth-child(2){background:#1f2a7a}.c9-path>div:nth-child(3){background:#3a4cb0}
+.c9-path i{font-style:normal;font-size:.8rem;opacity:.85}.c9-path span{font-size:.88rem;opacity:.92}
+.c9-cta{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:760px){.c9-facts{grid-template-columns:1fr 1fr}.c9-path{grid-template-columns:1fr}}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
 .t-p{--tc:var(--navy);--tcc:var(--navy-ink)}.t-c{--tc:var(--green);--tcc:#fff}.t-s{--tc:var(--amber);--tcc:var(--surface)}
 .acard{padding:24px 24px 20px;gap:12px}
@@ -815,14 +825,29 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
 </div></section>
 <!-- ACADEMY -->
 <section class="view" id="v-academy" data-title="Academy"><div class="wrap">
-  <div class="head"><p class="eyebrow">The Reliable NutrAid Academy</p><h1>Learn with a dietitian mentor</h1><p class="mute">Online courses for nutrition students, graduates and practising dietitians. Courses are taught live online, and the length of each course is shown on its card, and students practise the Nutrition Care Process on case studies guided by a qualified dietitian. Places are by invitation: tell us which course you want and the Academy sends you a private enrolment form.</p></div>
+  <div class="head"><p class="eyebrow">The Reliable NutrAid Academy</p><h1>Learn with a dietitian mentor</h1><p class="mute">One complete programme for qualified dietitians and Nutrition/Dietetics graduates and students: CRM-based Nutrition Care Process training, one specialisation of your choice, then supervised practice with a dietitian mentor. Taught live online.</p></div>
+  <div class="course9 rv">
+    <div class="c9-top"><span class="c9-tag">Admissions open</span><h2>9-month course: CRM-based Nutrition Care Process and specialisation</h2>
+      <p class="mute">For qualified dietitians and Nutrition/Dietetics graduates and students. Learn the full Nutrition Care Process (ADIME) on The Reliable NutrAid CRM, go deep in one specialisation, then practise with real patients under a dietitian mentor.</p></div>
+    <div class="c9-facts"><div><span class="mute">Starts</span><b>Monday, 4 January 2027</b></div><div><span class="mute">Apply by</span><b>Friday, 25 December 2026</b></div><div><span class="mute">Where</span><b>Live online · Dubai time</b></div><div><span class="mute">Fees</span><b>Instalments available</b></div></div>
+    <div class="c9-path">
+      <div><i>Month 1</i><b>CRM training</b><span>Everyone together · Monday–Friday, 6:00–9:00 pm (Dubai)</span></div>
+      <div><i>Months 2–7</i><b>Your specialisation</b><span>One live class a week in the area you choose</span></div>
+      <div><i>Months 8–9</i><b>Supervised practice</b><span>Real patients with your dietitian mentor, weekly case discussions</span></div>
+    </div>
+    <div class="c9-cta"><a class="btn" href="https://crm.trnorg.com/apply" target="_blank" rel="noopener">Open the 9-month course form</a><a class="btn ghost" href="https://crm.trnorg.com/ask" target="_blank" rel="noopener">Have a question? Book a meeting</a></div>
+    <p class="mute" style="font-size:.88rem;margin:0">The application form shows the specialisations, the fees in your currency and the instalment plan.</p>
+  </div>
   <div class="acad-band"><div><b>Already enrolled?</b><p class="mute" style="margin:6px 0 0">Sign in with the login the Academy sent you on WhatsApp. You will choose your own password the first time.</p></div>
     <a class="btn" href="https://crm.trnorg.com" target="_blank" rel="noopener">Student sign in</a></div>
+
+  <div hidden aria-hidden="true">
   <div class="note rv" style="margin:0 auto 24px;max-width:880px"><b>How the courses run.</b> Online and live, Monday to Sunday from 6:00 PM to 11:30 PM (Dubai time). Each course meets once a week; the time is shown on its card or shared when you ask. Course length is shown on each card. Fees are shared when you ask about a course.</div>
   <div class="apath" aria-label="Your learning path"><div><b>Professional course</b><span>Build the foundations and the Nutrition Care Process.</span></div><div><b>Specialisation course</b><span>Choose a clinical or community area to go deeper.</span></div><div><b>Supervised practice</b><span>Work with your dietitian mentor, who reviews and signs your work.</span></div></div>
   <div class="alegend"><span><b>Reading a course code:</b></span><span><code>DHP</code> Dietitian Health Panel</span><span><code>CNP</code> Community Nutrition Panel</span><span><code>PC</code> Professional course</span><span><code>SC</code> Specialisation course</span></div>
   <div class="atools"><div class="filters" id="afilters" role="group" aria-label="Filter courses"></div><label class="asearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="asearch" type="search" placeholder="Search by name or code" aria-label="Search courses" autocomplete="off"></label></div>
   <div id="agrid" aria-live="polite"></div>
+  </div>
   <p class="mute" style="text-align:center;max-width:880px;margin:26px auto 0">Questions? Message us on <a href="https://wa.me/923254664221?text=Hello%2C%20I%20have%20a%20question%20about%20the%20Academy." target="_blank" rel="noopener">WhatsApp</a> or email <a href="mailto:thereliablenutraid.info@trnorg.com">thereliablenutraid.info@trnorg.com</a>.</p>
 </div></section>
 
