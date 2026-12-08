@@ -988,9 +988,9 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
     <aside class="cp-card" aria-label="Course fee">
       <div class="cp-vid" id="cpVid" hidden></div>
       <div class="cp-cur" id="cpCur" role="group" aria-label="Currency"></div>
-      <div class="cp-price" id="cpPrice">PKR 60,000<small>Total course fee · full 9 months</small></div>
+      <div class="cp-price" id="cpPrice">USD 215<small>Total course fee · full 9 months</small></div>
       <div class="cp-early" id="cpEarly"></div>
-      <div class="mute" style="font-size:.9rem" id="cpNote">Instalments available · Application fee PKR 1,000 (non-refundable)</div>
+      <div class="mute" style="font-size:.9rem" id="cpNote">Instalments available · Application fee USD 3.6 (non-refundable)</div>
       <div class="cp-dl">Apply by <span class="c9dead">Friday, 25 December 2026</span></div>
       <a class="btn" href="https://crm.trnorg.com/apply" target="_blank" rel="noopener">Open the 9-month course form</a>
       <a class="btn ghost" href="https://crm.trnorg.com/ask?free=1" target="_blank" rel="noopener">Have a question? Book a free consultation</a>
@@ -1162,8 +1162,8 @@ $('#d-ecp').addEventListener('blur',e=>{if(/^\+\d{1,4}\s?$/.test(e.target.value.
 /* consultation fee: set in the CRM, shown in the visitor's currency; the receipt picture goes with the request */
 let FEE={on:false,fees:{},accounts:{}},RC=null;
 const payWhere=()=>(document.querySelector('input[name="b-pay"]:checked')||{}).value||'';
-function feeUi(){$('#b-fee').hidden=!FEE.on;if(!FEE.on){$('#b-feeagree').textContent='';return}const c=payWhere(),f=FEE.fees[c]||FEE.fees.Pakistan||'';
-  $('#b-feeamt').textContent=c?f:'From '+(FEE.fees.Pakistan||'');$('#b-feeagree').textContent=', and I understand the consultation fee'+(f?' of '+f:'')+' is paid before my consultation';
+function feeUi(){$('#b-fee').hidden=!FEE.on;if(!FEE.on){$('#b-feeagree').textContent='';return}const c=payWhere(),f=FEE.fees[c]||FEE.fees.Other||'';
+  $('#b-feeamt').textContent=c?f:(FEE.fees.Other||'');$('#b-feeagree').textContent=', and I understand the consultation fee'+(f?' of '+f:'')+' is paid before my consultation';
   const a=(FEE.accounts||{})[c];$('#b-acct').innerHTML=!c?'Choose where you are paying from to see the fee in your currency and the account details.':`<b style="display:block;margin-bottom:4px">Pay ${esc(f)}</b>`+(a?esc(a).replace(/\n/g,'<br>'):'For the account details, message us on WhatsApp <a href="https://wa.me/923254664221" target="_blank" rel="noopener">+92 325 466 4221</a>.')}
 document.querySelectorAll('input[name="b-pay"]').forEach(x=>x.addEventListener('change',feeUi));
 $('#b-rc').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){$('#b-rcname').textContent='That file is larger than 10 MB. Please add a smaller picture.';return}RC=f;$('#b-rcname').textContent='Added: '+f.name;$('#b-rctxt').textContent='Change receipt picture'});
@@ -2031,7 +2031,7 @@ cpSpecDraw();
 </script>
 <script>
 /* v370: course page — fees, dates and outlines kept in step with the CRM */
-(()=>{const C={Pakistan:'PKR',India:'INR',UAE:'AED',Other:'USD'};let R={totals:{Pakistan:60000,India:20460,UAE:787,Other:215},fees:{Pakistan:1000,India:340,UAE:13,Other:3.6},instalments:3,early:{on:false}},cur='Pakistan';
+(()=>{const C={Other:'USD',Pakistan:'PKR',India:'INR',UAE:'AED'};let R={totals:{Pakistan:60000,India:20460,UAE:787,Other:215},fees:{Pakistan:1000,India:340,UAE:13,Other:3.6},instalments:3,early:{on:false}},cur='Other';
 const cc=document.getElementById('cpCur');if(!cc)return;
 const money=(k,v)=>C[k]+' '+Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
 function draw(){cc.innerHTML=Object.entries(C).map(([k,c])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${c}</button>`).join('');
