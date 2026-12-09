@@ -627,6 +627,11 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
 .cp-wk li{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:.92rem;padding:6px 10px;border-radius:10px;background:var(--bg)}.cp-wk li b{font-size:.8rem;color:var(--green)}
 .cp-goal{margin:6px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--green) 10%,transparent);font-size:.92rem}
 @media (max-width:760px){.cp-wk{grid-template-columns:1fr}}
+.cpx{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:clamp(18px,2.2vw,26px)}
+.cpx>h2{display:flex;align-items:center;gap:12px}.cpx>h2 i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--navy-ink);font:700 1rem var(--fb,inherit);flex:none}
+.cpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.cpg>div{display:grid;gap:4px;align-content:start;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}.cpg b{font-size:1rem}.cpg span{color:var(--mute);font-size:.92rem}
+.cps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:x}.cps>div{display:grid;gap:4px;align-content:start;padding:16px;border-radius:14px;background:var(--bg);border-top:5px solid var(--c)}.cps em{font-style:normal;font-weight:700;font-size:.8rem;color:var(--c)}.cps b{font-size:1.02rem}.cps span{color:var(--mute);font-size:.92rem}
+.cp-faq.cpx details:first-of-type{border-top:0}
 </style>
 </head>
 <body>
@@ -937,41 +942,46 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
         <div><b>💼 Work with TRN</b><span>After the 9 months, you can have the opportunity to work with The Reliable NutrAid team.</span></div>
       </div>
 
-      <div class="rv"><h2>Eligibility criteria</h2>
+      <div class="cpx rv"><h2><i>1</i>Eligibility criteria</h2>
         <div class="cp-elig">
           <div class="ok"><b>✓ Eligible</b><ul class="cp-b"><li><b>Nutrition/Dietetics graduates</b> with a Bachelor's degree in Nutrition/Dietetics (qualified dietitians included)</li><li><b>Current Bachelor's students</b> of Nutrition/Dietetics</li><li>A Master's degree can be in any subject, as long as your Bachelor's is in Nutrition/Dietetics</li></ul></div>
           <div class="no"><b>✗ Not eligible</b><ul class="cp-b"><li>Anyone whose Bachelor's degree is not in Nutrition/Dietetics, even with a Master's in nutrition</li></ul></div>
-        </div>
-        <h3 style="margin:18px 0 8px;font-size:1.1rem">What you need to apply</h3><ul class="cp-b">
-          <li>Your Bachelor's degree in Nutrition/Dietetics and your Master's degree if you have one, with transcripts (current students: an enrolment letter or student card)</li>
-          <li>Your resume / CV (required)</li>
-          <li>Experience or internship certificates, if you have them</li>
-          <li>The application fee receipt (your application is reviewed after the fee is paid)</li>
-          <li>A phone or laptop and an internet connection for live online classes</li>
-        </ul></div>
+        </div></div>
 
-      <div class="rv cp-desc"><h2>Description</h2>
-        <p>This programme takes you from the theory of the Nutrition Care Process to real clinical work. It is built around The Reliable NutrAid CRM, the same clinical system our team uses with patients every day.</p>
-        <p>In month 1, everyone trains together, five evenings a week. You learn each step of the Nutrition Care Process and how to record it properly on the CRM: assessment, nutrition diagnosis, intervention, monitoring and evaluation.</p>
-        <p>From month 2 to month 7, you focus on one specialisation, with one live class a week. Each month covers a set topic, and the last month of every specialisation is case work on the CRM.</p>
-        <p>In months 8 and 9 you work with real patients. Your dietitian mentor reviews your work, and the group meets weekly to discuss cases.</p>
-        <p>The course ends with a final assessment. You then receive a certificate of participation and attendance, and you can have the opportunity to work with The Reliable NutrAid.</p>
-      </div>
+      <div class="cpx rv"><h2><i>2</i>What you need to apply</h2>
+        <div class="cpg" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+          <div><b>🎓 Degrees</b><span>Bachelor's in Nutrition/Dietetics and your Master's if you have one, with transcripts. Current students: enrolment letter or student card.</span></div>
+          <div><b>📄 Resume / CV</b><span>Required for graduates. Current Bachelor's students don't need one.</span></div>
+          <div><b>🧾 Application fee receipt</b><span>Your application is reviewed after the fee is paid. The fee is adjusted in your course fee.</span></div>
+          <div><b>📁 Optional</b><span>Experience or internship certificates, if you have them.</span></div>
+          <div><b>💻 For classes</b><span>A phone or laptop and an internet connection for live online classes.</span></div>
+        </div></div>
 
-      <div class="rv"><h2>Who this course is for</h2><ul class="cp-b">
-        <li>Qualified dietitians who want structured clinical practice and a specialisation</li>
-        <li>Nutrition/Dietetics graduates who want hands-on patient experience before they practise</li>
-        <li>Nutrition/Dietetics Bachelor's students who want clinical skills before they graduate</li>
-        <li>Anyone with a nutrition Bachelor's who wants to work in clinical or online practice, including with The Reliable NutrAid</li>
-      </ul></div>
+      <div class="cpx rv"><h2><i>3</i>How the course runs</h2>
+        <p class="mute" style="margin:0 0 12px">Built around The Reliable NutrAid CRM, the same clinical system our team uses with patients every day.</p>
+        <div class="cps">
+          <div style="--c:#e04038"><em>Month 1</em><b>CRM training</b><span>Everyone trains together, five evenings a week: each step of the Nutrition Care Process and how to record it on the CRM.</span></div>
+          <div style="--c:#3a4cb0"><em>Months 2–7</em><b>Your specialisation</b><span>One live class a week, a set topic every week; the last month is case work on the CRM.</span></div>
+          <div style="--c:#25813a"><em>Months 8–9</em><b>Supervised practice</b><span>Real patients. Your dietitian mentor reviews your work and the group discusses cases weekly.</span></div>
+          <div style="--c:#e0a100"><em>End of month 9</em><b>Final assessment</b><span>Then a certificate of participation and attendance, and the opportunity to work with The Reliable NutrAid.</span></div>
+        </div></div>
 
-      <div class="rv"><h2>How to apply</h2><ul class="cp-b">
-        <li><b>1. Pay the application fee and submit the form</b> with your degrees, resume / CV and the payment receipt (the application fee is non-refundable).</li>
-        <li><b>2. Review and approval:</b> our team reviews your documents and contacts you.</li>
-        <li><b>3. Pay the course fee</b> in full or in instalments, and receive your student login on WhatsApp.</li>
-      </ul></div>
+      <div class="cpx rv"><h2><i>4</i>Who this course is for</h2>
+        <div class="cpg">
+          <div><b>Qualified dietitians</b><span>Who want structured clinical practice and a specialisation.</span></div>
+          <div><b>Nutrition/Dietetics graduates</b><span>Who want hands-on patient experience before they practise.</span></div>
+          <div><b>Bachelor's students</b><span>Who want clinical skills before they graduate.</span></div>
+          <div><b>Future TRN team members</b><span>Anyone with a nutrition Bachelor's who wants to work in clinical or online practice, including with The Reliable NutrAid.</span></div>
+        </div></div>
 
-      <div class="rv cp-faq"><h2>Common questions</h2>
+      <div class="cpx rv"><h2><i>5</i>How to apply</h2>
+        <div class="cps">
+          <div style="--c:#e04038"><em>Step 1</em><b>Pay the application fee and submit the form</b><span>Attach your degrees, resume / CV and the payment receipt. The application fee is adjusted in your course fee.</span></div>
+          <div style="--c:#3a4cb0"><em>Step 2</em><b>Review and approval</b><span>Our team reviews your documents and contacts you.</span></div>
+          <div style="--c:#25813a"><em>Step 3</em><b>Pay the course fee</b><span>In full or in instalments (the application fee is already counted), then receive your student ID and login on WhatsApp.</span></div>
+        </div></div>
+
+      <div class="cpx rv cp-faq"><h2><i>6</i>Common questions</h2>
         <details><summary>Is the course online?</summary><p>Yes. All classes are live online on Dubai time, so you can join from any country.</p></details>
         <details><summary>Who is eligible?</summary><p>You need a Bachelor's degree in Nutrition/Dietetics, completed or in progress. Graduates and current Bachelor's students are both welcome. A Master's can be in any subject. If your Bachelor's is not in Nutrition/Dietetics, you are not eligible.</p></details>
         <details><summary>Can students apply?</summary><p>Yes, if you are currently studying for a Bachelor's in Nutrition/Dietetics. Attach your enrolment letter or student card to the form.</p></details>
@@ -980,7 +990,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
         <details><summary>Can I work with The Reliable NutrAid afterwards?</summary><p>After the 9 months, you can have the opportunity to work with The Reliable NutrAid team.</p></details>
         <details><summary>Is the fee different for each specialisation?</summary><p>No. The total course fee is the same for every specialisation and covers the full 9 months.</p></details>
         <details><summary>Can I pay in instalments?</summary><p>Yes. After approval you choose full payment or instalments.</p></details>
-        <details><summary>Is the application fee refundable?</summary><p>No. Your application is reviewed only after the application fee is paid.</p></details>
+        <details><summary>What happens to the application fee?</summary><p>It is not an extra charge: the application fee is adjusted in your course fee, so it counts towards your total. Your application is reviewed after it is paid.</p></details>
         <details><summary>I still have a question</summary><p><a href="https://crm.trnorg.com/ask?free=1" target="_blank" rel="noopener">Book a free consultation</a> with us before you apply. For a free consultation, you can also <a href="https://wa.me/923254664221?text=Hello%2C%20I%20would%20like%20a%20free%20consultation%20about%20the%209-month%20course." target="_blank" rel="noopener">WhatsApp us</a>.</p></details>
       </div>
     </div>
@@ -990,7 +1000,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
       <div class="cp-cur" id="cpCur" role="group" aria-label="Currency"></div>
       <div class="cp-price" id="cpPrice">USD 215<small>Total course fee · full 9 months</small></div>
       <div class="cp-early" id="cpEarly"></div>
-      <div class="mute" style="font-size:.9rem" id="cpNote">Instalments available · Application fee USD 3.6 (non-refundable)</div>
+      <div class="mute" style="font-size:.9rem" id="cpNote">Instalments available · Application fee USD 3.6 (adjusted in the course fee)</div>
       <div class="cp-dl">Apply by <span class="c9dead">Friday, 25 December 2026</span></div>
       <a class="btn" href="https://crm.trnorg.com/apply" target="_blank" rel="noopener">Open the 9-month course form</a>
       <a class="btn ghost" href="https://crm.trnorg.com/ask?free=1" target="_blank" rel="noopener">Have a question? Book a free consultation</a>
@@ -2036,7 +2046,7 @@ const cc=document.getElementById('cpCur');if(!cc)return;
 const money=(k,v)=>C[k]+' '+Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
 function draw(){cc.innerHTML=Object.entries(C).map(([k,c])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${c}</button>`).join('');
 document.getElementById('cpPrice').innerHTML=money(cur,R.totals[cur])+'<small>Total course fee · full 9 months</small>';
-document.getElementById('cpNote').textContent=`Instalments available${R.instalments>1?' ('+R.instalments+' instalments)':''} · Application fee ${money(cur,R.fees[cur])} (non-refundable)`;
+document.getElementById('cpNote').textContent=`Instalments available${R.instalments>1?' ('+R.instalments+' instalments)':''} · Application fee ${money(cur,R.fees[cur])} (adjusted in the course fee)`;
 const e=R.early||{},left=+e.left||0;document.getElementById('cpEarly').textContent=e.on&&left>0?`Early-bird offer: ${e.kind==='percent'?(+e.value)+'% off':money(cur,(e.values||{})[cur]||0)+' off'} the course fee for the first applicants. ${left} place${left>1?'s':''} left.`:''}
 cc.addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(b){cur=b.dataset.k;draw()}});
 document.getElementById('cpAll').addEventListener('click',function(){const d=[...document.querySelectorAll('#cpAcc details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);this.textContent=open?'Collapse all sections':'Expand all sections'});
