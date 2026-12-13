@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify a certificate | The Reliable NutrAid Academy</title>
+<meta name="description" content="Check that a certificate from The Reliable NutrAid Academy is genuine, and see the professionals it has certified.">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:'Fraunces';font-weight:100 900;font-display:swap;src:url(fraunces.woff2) format('woff2')}
+@font-face{font-family:'Jakarta';font-weight:200 800;font-display:swap;src:url(jakarta.woff2) format('woff2')}
+:root{--bg:#070D3A;--card:#101640;--line:#26306B;--ink:#EEF1FF;--mute:#A6AFD6;--accent:#A9B4FF;--mint:#9BE7B4;--red:#FF6B7F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Jakarta',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 80px}
+.top{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.top img{width:44px;height:44px;border-radius:12px}
+.top b{font:600 20px 'Fraunces',Georgia,serif}
+h1{font:600 clamp(30px,5vw,44px)/1.15 'Fraunces',Georgia,serif;margin:34px 0 8px}
+h2{font:600 26px 'Fraunces',Georgia,serif;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:18px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:220px;background:#0c1030;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:14px 18px;font:inherit;letter-spacing:.04em;text-transform:uppercase}
+input::placeholder{text-transform:none;letter-spacing:0;color:#7d86b5}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+button,.btn{padding:14px 24px;border:0;border-radius:999px;background:var(--accent);color:#070D3A;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.ok{background:#12361f;color:var(--mint);border:1px solid #2f7a4a}
+.no{background:#3a1420;color:#ffb4c0;border:1px solid #7a2f45}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.cert{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#fff}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
+dt{color:var(--mute);font-size:14px}
+dd{margin:0;font-weight:600}
+.name{font:600 30px/1.2 'Fraunces',Georgia,serif;margin:12px 0 4px}
+.mute{color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.person{background:#0c1030;border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);display:block}
+.person:hover{border-color:var(--accent)}
+.person b{font:600 19px 'Fraunces',Georgia,serif;display:block}
+.person small{display:block;color:var(--mute);margin-top:4px}
+.tick{color:var(--mint);font-size:13px;font-weight:700;margin-top:8px;display:block}
+.hide{display:none}
+footer{margin-top:40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="top" href="./"><img src="apple-touch-icon.png" alt=""><b>The Reliable NutrAid</b></a>
+
+  <h1>Verify a certificate</h1>
+  <p class="lead">Every certificate from The Reliable NutrAid Academy has its own number and QR code. Scan the QR code, or type the certificate number and the name printed on it, to see whether it is genuine.</p>
+
+  <div class="card">
+    <form id="f"><input id="num" placeholder="Certificate No., e.g. TRN-CERT-2027-0001" autocomplete="off" aria-label="Certificate number"><input id="nm" placeholder="Name on the certificate" autocomplete="off" aria-label="Name on the certificate" style="text-transform:none;letter-spacing:0"><button>Verify</button></form>
+    <p class="mute" style="font-size:14px;margin:10px 0 0">Scanning the QR code on a certificate opens its result here directly.</p>
+    <div id="res" class="hide"></div>
+  </div>
+
+  <div class="card" id="certified">
+    <h2>Certified by The Reliable NutrAid Academy</h2>
+    <p class="mute" style="margin:0">Professionals who completed our training and chose to be listed here. Tap a name to see their certificate.</p>
+    <div id="wall" class="list"><span class="mute">Loading…</span></div>
+  </div>
+
+  <footer>The Reliable NutrAid · Powered by Drivana · <a href="./">Back to the website</a></footer>
+</div>
+<script>
+const API='https://crm.trnorg.com/api/v1/public/certificates';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+const res=document.getElementById('res'),num=document.getElementById('num'),nm=document.getElementById('nm');
+function show(d,asked){
+  if(!d.found){res.innerHTML=`<p style="margin-top:18px"><span class="badge no">✕ Not found</span></p><p class="mute">${asked?`No certificate matches <b>${esc(asked)}</b>. Check the number and type the name exactly as it is printed on the certificate.`:'This certificate link is not valid.'} A certificate that cannot be found here was not issued by The Reliable NutrAid Academy.</p>`;return}
+  const ok=d.valid,meta=[d.code,d.duration,d.programme].filter(Boolean).join(' · ');
+  res.innerHTML=`<div style="margin-top:18px"><span class="badge ${ok?'ok':'no'}">${ok?'✓ Genuine certificate':'✕ Withdrawn: no longer valid'}</span>
+   <div class="name">${esc(d.name)}</div><div class="mute" style="margin-bottom:16px">${esc(d.title)}</div>
+   <dl><dt>Course</dt><dd>${esc(d.course)}${meta?`<div class="mute" style="font-weight:400;font-size:14px">${esc(meta)}</div>`:''}</dd><dt>Issued by</dt><dd>${esc(d.issuer)}</dd><dt>Date</dt><dd>${esc(day(d.date))}</dd><dt>Certificate No.</dt><dd>${esc(d.number)}</dd></dl>
+   ${ok?`<p class="mute" style="font-size:14px;margin-top:16px">This certificate belongs only to the person named above. If someone else shows it as theirs, it is not their certificate.</p>${d.certificate_url?`<p style="margin-top:16px"><a class="btn" href="${esc(d.certificate_url)}" target="_blank" rel="noopener">View the certificate</a></p>`:''}`:`<p class="mute" style="margin-top:16px">This certificate was withdrawn by The Reliable NutrAid Academy and should not be relied on.</p>`}</div>`;
+}
+async function byLink(c){res.className='';res.innerHTML='<p class="mute">Checking…</p>';
+  try{show(await (await fetch(API+'/c/'+encodeURIComponent(c))).json())}catch(e){res.innerHTML='<p class="mute">The check could not be completed right now. Please try again in a moment.</p>'}}
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const n=num.value.trim().toUpperCase(),m=nm.value.trim();
+  if(!n||m.length<2){res.className='';res.innerHTML='<p class="mute">Type the certificate number and the name printed on it.</p>';return}
+  res.className='';res.innerHTML='<p class="mute">Checking…</p>';history.replaceState(null,'',location.pathname);
+  try{show(await (await fetch(API+'/check?number='+encodeURIComponent(n)+'&name='+encodeURIComponent(m))).json(),n)}catch(e){res.innerHTML='<p class="mute">The check could not be completed right now. Please try again in a moment.</p>'}});
+async function wall(){const el=document.getElementById('wall');
+  try{const d=await (await fetch(API+'/wall')).json();
+    el.innerHTML=d.items.length?d.items.map(x=>`<a class="person" href="?c=${encodeURIComponent(x.link)}" data-c="${esc(x.link)}"><b>${esc(x.name)}</b><small>${esc(x.course)}</small><small>${esc(day(x.date))}</small><span class="tick">✓ Verified · ${esc(x.number)}</span></a>`).join(''):'<span class="mute">The first certified professionals will appear here.</span>';
+    el.querySelectorAll('.person').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','?c='+encodeURIComponent(a.dataset.c));byLink(a.dataset.c);window.scrollTo({top:0,behavior:'smooth'})}));
+  }catch(e){el.innerHTML='<span class="mute">The list could not be loaded right now.</span>'}}
+const c=new URLSearchParams(location.search).get('c');if(c)byLink(c);
+wall();
+</script>
+</body>
+</html>
