@@ -2293,12 +2293,20 @@ function guest(){const I=C.info||{qualifications:[],rules:[],docs:[]};let form;
   <p class="mute" style="margin:0;font-size:.9rem">Moderated by The Reliable NutrAid. Posts are professional discussion between colleagues, not advice for patients. Looking for a dietitian? <a href="#book" data-go="book">Book a consultation</a>.</p></div>
   <div class="card"><div class="cm-tabs"><button type="button" data-t="join" aria-pressed="${C.tab=='join'}">Request to join</button><button type="button" data-t="in" aria-pressed="${C.tab=='in'}">Sign in</button></div>${form}</div></div>`}
 function postH(p){const D=C.open==p.id?C.det:null;
- return `<article class="cm-post"><div>${p.pinned?'<span class="cm-tag pin">📌 Pinned</span>':''}<span class="cm-tag">${E(p.category_label)}</span>${p.evidence?'<span class="cm-tag ev">📚 Evidence cited</span>':''}</div>
+ const wait=p.status=='pending',no=p.status=='declined';
+ if(wait||no)return `<article class="cm-post" style="border-style:dashed"><div>${wait?'<span class="cm-tag pin">⏳ Waiting for approval</span>':'<span class="cm-tag">Not approved</span>'}<span class="cm-tag">${E(p.category_label)}</span></div>
+ <h3>${E(p.title)}</h3><div class="cm-meta">${wait?'Only you can see this post. It will appear in the Community once The Reliable NutrAid approves it.':'This post was not approved, so only you can see it. Please check the Community rules.'}</div>
+ <div class="cm-body">${E(p.body.length<320?p.body:p.body.slice(0,320)+'…')}</div><div class="cm-acts"><button type="button" data-del="${p.id}">Delete</button></div></article>`;
+ const O=p.repost,full=C.open==p.id,cut=t=>E(full||t.length<320?t:t.slice(0,320)+'…');
+ const head=O?`<div class="cm-meta" style="margin-bottom:6px">🔁 <b style="color:var(--ink)">${E(p.author.name||'')}</b> · ${E(p.author.profession||'')} reposted · ${when(p.created_at)}</div>${p.body?`<div class="cm-body">${cut(p.body)}</div>`:''}
+ <div style="border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px">${O.gone?'<div class="mute">The original post is no longer available.</div>':`<div><span class="cm-tag">${E(O.category_label)}</span>${O.evidence?'<span class="cm-tag ev">📚 Evidence cited</span>':''}</div><h3>${E(O.title)}</h3><div class="cm-meta">${E(O.author.name||'')} · ${E(O.author.profession||'')}${O.author.country?' · '+E(O.author.country):''} · ${when(O.created_at)}</div><div class="cm-body">${cut(O.body)}</div>${full&&O.evidence?`<div class="cm-ev"><b>Evidence:</b> ${E(O.evidence)}</div>`:''}${full&&O.link?`<div>${link(O.link)}</div>`:''}`}</div>`:'';
+ return `<article class="cm-post">${O?head:`<div>${p.pinned?'<span class="cm-tag pin">📌 Pinned</span>':''}<span class="cm-tag">${E(p.category_label)}</span>${p.evidence?'<span class="cm-tag ev">📚 Evidence cited</span>':''}</div>
  <h3>${E(p.title)}</h3><div class="cm-meta">${E(p.author.name||'')} · ${E(p.author.profession||'')}${p.author.country?' · '+E(p.author.country):''} · ${when(p.created_at)}</div>
- <div class="cm-body">${E(C.open==p.id||p.body.length<320?p.body:p.body.slice(0,320)+'…')}</div>
- ${C.open==p.id&&p.evidence?`<div class="cm-ev"><b>Evidence:</b> ${E(p.evidence)}</div>`:''}${C.open==p.id&&p.link?`<div>${link(p.link)}</div>`:''}
- <div class="cm-acts"><button type="button" data-help="${p.id}" class="${p.my_helpful?'on':''}">👍 Helpful${p.helpful?' · '+p.helpful:''}</button><button type="button" data-open="${p.id}">💬 ${C.open==p.id?'Close':(p.comments?p.comments+' comment'+(p.comments>1?'s':''):'Comment')}</button>
+ <div class="cm-body">${cut(p.body)}</div>
+ ${full&&p.evidence?`<div class="cm-ev"><b>Evidence:</b> ${E(p.evidence)}</div>`:''}${full&&p.link?`<div>${link(p.link)}</div>`:''}`}
+ <div class="cm-acts"><button type="button" data-help="${p.id}" class="${p.my_helpful?'on':''}">👍 Helpful${p.helpful?' · '+p.helpful:''}</button><button type="button" data-open="${p.id}">💬 ${C.open==p.id?'Close':(p.comments?p.comments+' comment'+(p.comments>1?'s':''):'Comment')}</button>${O&&O.gone?'':p.my_repost?`<button type="button" class="on" disabled>🔁 Reposted${p.reposts?' · '+p.reposts:''}</button>`:`<button type="button" data-rp="${p.id}">🔁 Repost${p.reposts?' · '+p.reposts:''}</button>`}
   ${p.mine?`<button type="button" data-del="${p.id}">Delete</button>`:`<button type="button" data-rep="${p.id}">Report</button>`}</div>
+ ${C.rp==p.id?`<form class="cm-form cm-com" data-rpf="${p.id}"><textarea name="note" maxlength="2000" placeholder="Add your perspective (optional)" style="min-height:64px"></textarea><div style="display:flex;gap:8px"><button class="btn" type="submit" style="padding:9px 20px">Repost</button><button class="btn ghost" type="button" data-rpx="1" style="padding:9px 20px">Cancel</button></div></form>`:''}
  ${C.open==p.id?(!D?'<div class="mute">Loading…</div>':`${D.comments.map(c=>`<div class="cm-com"><div class="cm-meta"><b style="color:var(--ink)">${E(c.author.name||'')}</b> · ${E(c.author.profession||'')} · ${when(c.created_at)}${c.mine?` · <a href="#" data-dc="${c.id}">delete</a>`:''}</div><div class="cm-body">${E(c.body)}</div>${c.evidence?`<div class="cm-ev" style="font-size:.86rem"><b>Evidence:</b> ${E(c.evidence)}</div>`:''}</div>`).join('')}
   <form class="cm-form cm-com" data-com="${p.id}"><textarea name="body" placeholder="Add your answer or experience" required style="min-height:70px"></textarea><input name="evidence" placeholder="Evidence (optional): guideline, study, DOI or PubMed link"><button class="btn" type="submit" style="justify-self:start;padding:9px 20px">Comment</button></form>`):''}</article>`}
 function member(){const I=C.info||{categories:[]};
@@ -2306,12 +2314,12 @@ function member(){const I=C.info||{categories:[]};
   <label>Title<input name="title" maxlength="200" placeholder="e.g. Protein targets in non-dialysis CKD"></label><label>Your post<textarea name="body" maxlength="8000" placeholder="Your question, case (no patient details) or what you want to share" style="min-height:130px"></textarea></label>
   <label>Evidence <span class="mute" style="font-weight:400">(recommended for clinical posts)</span><textarea name="evidence" maxlength="3000" placeholder="Guideline, study, DOI or PubMed reference" style="min-height:64px"></textarea></label>
   <label>Link <span class="mute" style="font-weight:400">(optional)</span><input name="link" placeholder="https://pubmed.ncbi.nlm.nih.gov/…"></label>
-  <div class="cm-err" id="cmErr">${E(C.err)}</div><div style="display:flex;gap:8px"><button class="btn" type="submit">Post</button><button class="btn ghost" type="button" id="cmCancel">Cancel</button></div></form>`:'';
+  <p class="mute" style="margin:0;font-size:.88rem">Every post is checked before it appears in the Community.</p><div class="cm-err" id="cmErr">${E(C.err)}</div><div style="display:flex;gap:8px"><button class="btn" type="submit">Send for approval</button><button class="btn ghost" type="button" id="cmCancel">Cancel</button></div></form>`:'';
  const L=C.feed;
  return `<div class="cm-top"><span style="flex:1">Signed in as <b>${E(C.me&&C.me.name)}</b></span>${C.compose?'':'<button class="btn" type="button" id="cmCompose">+ New post</button>'}<button class="btn ghost" type="button" id="cmPwB">Change password</button><button class="btn ghost" type="button" id="cmOut">Sign out</button></div>${C.pw?`<form class="card cm-form" id="cmPw" style="margin-bottom:14px"><b>Change your password</b><div class="two"><label>Current password<input name="current" type="password" autocomplete="current-password"></label><label>New password<input name="new" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label></div><div class="cm-err" id="cmErr">${E(C.err)}</div><div style="display:flex;gap:8px"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" id="cmPwX">Cancel</button></div></form>`:''}${comp}
  <div class="card" style="margin:14px 0"><div class="cm-chips" id="cmFilter"><button type="button" class="cm-chip" data-k="" aria-pressed="${!C.cat}">All</button>${I.categories.map(c=>`<button type="button" class="cm-chip" data-k="${c.key}" aria-pressed="${C.cat==c.key}">${E(c.label)}</button>`).join('')}<button type="button" class="cm-chip" id="cmEv" aria-pressed="${C.ev}">📚 With evidence</button></div>
   <form id="cmSearch" style="display:flex;gap:8px"><input name="q" value="${E(C.q)}" placeholder="Search posts"><button class="btn ghost" type="submit">Search</button></form></div>
- ${!C.compose&&C.err?`<div class="cm-err" style="margin-bottom:10px">${E(C.err)}</div>`:''}
+ ${!C.compose&&C.err?`<div class="cm-err" style="margin-bottom:10px">${E(C.err)}</div>`:''}${C.note?`<div class="card" style="margin-bottom:10px;border-left:4px solid var(--navy)">✓ ${E(C.note)} <button class="btn ghost sm" type="button" id="cmNoteX" style="margin-left:8px">OK</button></div>`:''}
  <div style="display:grid;gap:14px">${L==null?'<div class="mute">Loading…</div>':L.length?L.map(postH).join(''):'<div class="card"><div class="mute">No posts here yet. Start the conversation with “+ New post”.</div></div>'}</div>
  ${C.more?'<div style="text-align:center;margin-top:16px"><button class="btn ghost" type="button" id="cmMore">Load more</button></div>':''}`}
 function draw(){root.innerHTML=C.tok?member():guest()}
@@ -2324,6 +2332,9 @@ root.addEventListener('click',async ev=>{const t=ev.target;let b;
  if(b=t.closest('#cmProf .cm-chip,#cmQual .cm-chip,#cmCat .cm-chip')){b.parentNode.querySelectorAll('.cm-chip').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
  if(b=t.closest('#cmFilter .cm-chip')){if(b.id=='cmEv')C.ev=!C.ev;else C.cat=b.dataset.k;C.open=null;load();return}
  if(t.closest('#cmCompose')){C.compose=true;C.err='';draw();return}
+ if(t.closest('#cmNoteX')){C.note='';draw();return}
+ if(b=t.closest('[data-rp]')){C.rp=+b.dataset.rp;draw();const a=root.querySelector('[data-rpf] textarea');if(a)a.focus();return}
+ if(t.closest('[data-rpx]')){C.rp=null;draw();return}
  if(t.closest('#cmCancel')){C.compose=false;C.err='';draw();return}
  if(t.closest('#cmOut')){out();return}
  if(t.closest('#cmMore')){load(true);return}
@@ -2349,7 +2360,8 @@ root.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target;
  if(f.id=='cmIn'){signed(await call('POST','/login',{email:val(f,'email'),password:f.elements.password.value}));return}
  if(f.id=='cmSearch'){C.q=val(f,'q');load();return}
  if(f.id=='cmNew'){const cat=(root.querySelector('#cmCat [aria-pressed=true]')||{}).dataset?.k;if(!cat)return err('Choose a topic');
-  await call('POST','/posts',{category:cat,title:val(f,'title'),body:val(f,'body'),evidence:val(f,'evidence'),link:val(f,'link')});C.compose=false;C.err='';C.cat='';C.ev=false;C.q='';load();return}
+  await call('POST','/posts',{category:cat,title:val(f,'title'),body:val(f,'body'),evidence:val(f,'evidence'),link:val(f,'link')});C.compose=false;C.err='';C.note='Thank you! Your post has been sent for approval. It will appear in the Community once it is approved.';C.cat='';C.ev=false;C.q='';load();return}
+ if(f.dataset.rpf){try{await call('POST','/posts/'+f.dataset.rpf+'/repost',{note:val(f,'note')});C.rp=null;C.note='Reposted to the Community.';C.cat='';C.ev=false;C.q='';load()}catch(e){alert(e.message)}return}
  if(f.dataset.com){const id=f.dataset.com;C.det=await call('POST','/posts/'+id+'/comments',{body:val(f,'body'),evidence:val(f,'evidence')});C.feed=C.feed.map(x=>x.id==C.det.post.id?C.det.post:x);draw();return}
  }catch(e){err(e.message)}});
 fetch(API+'/info').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;C.info={...INFO0,...j};document.getElementById('cmMembers').textContent=j.members;document.getElementById('cmPosts').textContent=j.posts;draw()}).catch(()=>{});
