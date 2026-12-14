@@ -25,6 +25,8 @@
 #v-community .card .cm-chip,#v-community .card .cm-tabs button{padding:7px 14px;border:1.5px solid var(--line);color:var(--ink)}
 #v-community .card .cm-chip[aria-pressed=true],#v-community .card .cm-tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
 #v-community .cm-stats b{color:#fff}#v-community .cm-stats span{color:rgba(255,255,255,.78)}
+.pb-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.pb-chip{padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}.pb-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+#ppGrid .card button::after{content:none}
 /* TRN Community */
 .cm-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:860px){#cmApp .cm-grid>.card:last-child{order:-1}}
@@ -956,7 +958,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
 </div></section>
 <!-- ACADEMY -->
 <section class="view" id="v-practitioners" data-title="Private practitioners"><div class="wrap">
-  <div class="head"><p class="eyebrow">For patients</p><h1>Private practitioners</h1><p class="mute">Independent dietitians, doctors, psychologists and physiotherapists who see their own patients through The Reliable NutrAid. Book through us: we arrange your session and handle the payment.</p></div>
+  <div class="head"><p class="eyebrow">For patients</p><h1>Private practitioners</h1><p class="mute">Independent dietitians, doctors, psychologists and physiotherapists who see their own patients through The Reliable NutrAid. Book your practitioner directly here at their charges: you pay The Reliable NutrAid, attach the receipt (and your practitioner's discount code if you have one), and we connect you with them.</p></div>
   <div class="note rv" style="margin-bottom:22px"><b>Independent practitioners.</b> <span id="ppNote">Each of these clinicians works independently and is fully responsible for the care and treatment they provide. The Reliable NutrAid provides their workspace only.</span> For care from our own team, see <a href="#team" data-go="team">Our team</a>.</div>
   <div class="grid" id="ppGrid"><div class="card"><div class="mute">Loading…</div></div></div>
 </div></section>
@@ -1098,7 +1100,8 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
   <div class="head"><p class="eyebrow">The Reliable NutrAid Private Clinic</p><p class="pro-note">For healthcare professionals · Looking for care for yourself? <a href="#book" data-go="book">Book a consultation</a></p><h1>Your own private practice, on our clinical CRM</h1><p class="mute">For qualified dietitians, doctors, psychologists and physiotherapists who want to see their own patients online, with a complete clinical workspace, a patient app and the organization handling payments, without building a system of their own.</p></div>
   <div class="cp-top rv"><span class="c9-tag">Registration open</span> <span class="c9-tag" style="background:#25813a">Dietitians · Doctors · Psychologists · Physiotherapists</span>
     <h2>Private Workspace: run your private patients on The Reliable NutrAid CRM</h2>
-    <p>Register once, get your own private workspace, and see your own patients from any country. Only you can open your patients' records. Your first 5 patients pay you 100%; after that you keep 70% of every payment.</p>
+    <p style="background:#fff4e0;color:#6b4300;border-left:4px solid #c58a00;padding:10px 14px;border-radius:10px"><b>Please note: The Reliable NutrAid will not provide you with patients.</b> The Private Workspace is for your own private patients, whom you bring yourself. Your patients can book you directly on our website at your charges, with your own discount codes.</p>
+    <p>Register once, get your own private workspace, and see your own patients from any country. Only you can open your patients' records. Your first 5 consultations are 100% yours (a first consultation or a follow-up, with any patient); after that you keep 70% of every payment.</p>
     <div class="cp-meta"><span><b>Annual registration</b> · instalments available</span><span><b>60-minute</b> one-on-one CRM training included</span><span><b>Online</b> · any country</span></div>
   </div>
   <div class="cp">
@@ -1118,11 +1121,11 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
         <li>A private workspace for one year</li><li>A 60-minute one-on-one CRM training session</li>
         <li>Your own login to the CRM</li><li>Your profile in the Private clinic</li>
         <li>The patient app for your patients</li><li>A monthly earnings statement</li>
-        <li>100% of the earnings from your first 5 patients</li><li>70% of every payment after that</li>
+        <li>100% of the earnings from your first 5 consultations (first visit or follow-up)</li><li>70% of every payment after that</li>
       </ul></div>
 
       <div class="cp-hl rv">
-        <div><b>💰 First 5 patients: 100% yours</b><span>Every payment from your first 5 private patients goes to you. After that, each payment is shared 70% to you and 30% to the organization.</span></div>
+        <div><b>💰 First 5 consultations: 100% yours</b><span>Every payment for your first 5 consultations goes to you, whether it is a first consultation or a follow-up, with any patient. After that, each payment is shared 70% to you and 30% to the organization.</span></div>
         <div><b>🎓 One-on-one CRM training</b><span>Once you are approved, book a 60-minute session from your login. We walk you through the whole workspace, step by step.</span></div>
       </div>
 
@@ -1151,7 +1154,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
 
       <div class="cpx rv"><h2><i>4</i>Earnings and payments</h2>
         <div class="cpg">
-          <div><b>First 5 patients</b><span>100% of every payment from your first 5 private patients is yours.</span></div>
+          <div><b>First 5 consultations</b><span>100% of every payment for your first 5 consultations is yours. A first consultation and a follow-up each count as one consultation.</span></div>
           <div><b>After that</b><span>Each payment is shared 70% to you and 30% to the organization.</span></div>
           <div><b>Payments collected for you</b><span>The organization collects your patients' payments. You record each paid session in your workspace.</span></div>
           <div><b>Monthly statement</b><span>Each month you get a statement of your sessions, and your share is paid to you, normally within 15 days after the month ends.</span></div>
@@ -1178,7 +1181,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
       <div class="mute" style="font-size:.9rem;margin-top:6px">You pay after your documents are reviewed.</div>
       <a class="btn" href="https://crm.trnorg.com/workspace" target="_blank" rel="noopener">Open the Private Clinic registration form</a>
       <a class="btn ghost" href="https://wa.me/923254664221?text=Hello%2C%20I%20have%20a%20question%20about%20the%20Private%20Clinic." target="_blank" rel="noopener">Have a question? WhatsApp us</a>
-      <ul><li>First 5 patients: 100% yours</li><li>Then 70% to you, 30% to the organization</li><li>60-minute one-on-one CRM training</li><li>Private patient records</li><li>Patient app for your patients</li><li>Online, from any country</li></ul>
+      <ul><li>First 5 consultations: 100% yours</li><li>Then 70% to you, 30% to the organization</li><li>60-minute one-on-one CRM training</li><li>Private patient records</li><li>Patient app for your patients</li><li>Online, from any country</li></ul>
     </aside>
   </div>
   <div class="acad-band"><div><b>Already a member?</b><p class="mute" style="margin:6px 0 0">Sign in with the login we sent you on WhatsApp. You choose your own password the first time.</p></div>
@@ -2378,17 +2381,60 @@ const mark=()=>nav.querySelectorAll('.ng').forEach(g=>g.classList.toggle('on',!!
 new MutationObserver(mark).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-current']});mark();})();
 </script>
 <script>
-/* Private practitioners (For patients): the independent practitioners the administrator shows on the website, from the CRM */
+/* Private practitioners (For patients): the independent practitioners the administrator shows on the website, from the CRM.
+   v399: each shows their charges; patients book them directly here (pay, attach the receipt, optional discount code). The booking goes to the CRM. */
 (()=>{const g=document.getElementById('ppGrid');if(!g)return;const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const API='https://crm.trnorg.com/api/v1/public';
 const wa=p=>'https://wa.me/923254664221?text='+encodeURIComponent(`Hello, I would like to book a session with ${p.name} (${p.prof}), private practitioner.`);
-fetch('https://crm.trnorg.com/api/v1/public/private-practitioners').then(r=>r.ok?r.json():null).then(j=>{if(!j){g.innerHTML='<div class="card"><div class="mute">The list could not be loaded. Please try again later, or <a href="#book" data-go="book">book a consultation</a>.</div></div>';return}
-
- g.innerHTML=j.items.length?j.items.map(p=>`<div class="card"><span class="cm-tag" style="justify-self:start">${E(p.prof)}</span><h3 style="margin:2px 0 0">${E(p.name)}</h3>
+const CN={Pakistan:'Pakistan',India:'India',UAE:'UAE',Other:'Another country'};
+const Q=new URLSearchParams(location.search);let L=[],B=null;
+const fee=p=>p.fees&&p.fees.Pakistan?`<div style="margin-top:4px"><b>Charges:</b> ${E(p.fees.Pakistan.text)} <span class="mute" style="font-size:.88rem">· ${E(['India','UAE','Other'].filter(k=>p.fees[k]).map(k=>p.fees[k].text).join(' · '))}</span></div>`:'';
+function list(){g.innerHTML=L.length?L.map(p=>`<div class="card"><span class="cm-tag" style="justify-self:start">${E(p.prof)}</span><h3 style="margin:2px 0 0">${E(p.name)}</h3>
   ${p.qualification?`<div class="mute" style="font-size:.92rem">${E(p.qualification)}</div>`:''}${p.specialty?`<div><b>Focus:</b> ${E(p.specialty)}</div>`:''}
   ${p.languages?`<div class="mute" style="font-size:.9rem">Languages: ${E(p.languages)}</div>`:''}${p.country?`<div class="mute" style="font-size:.9rem">${E(p.country)}</div>`:''}
-  ${p.bio?`<p style="margin:4px 0 0;font-size:.95rem">${E(p.bio.length>260?p.bio.slice(0,260)+'…':p.bio)}</p>`:''}
-  <a class="btn sm" style="justify-self:start;margin-top:6px;text-decoration:none" href="${wa(p)}" target="_blank" rel="noopener">Book with ${E(p.name.split(' ').slice(0,2).join(' '))}</a></div>`).join('')
-  :'<div class="card"><div class="mute">Our private practitioners will be listed here soon. Meanwhile, <a href="#team" data-go="team">meet our team</a> or <a href="#book" data-go="book">book a consultation</a>.</div></div>'}).catch(()=>{})})();
+  ${p.bio?`<p style="margin:4px 0 0;font-size:.95rem">${E(p.bio.length>260?p.bio.slice(0,260)+'…':p.bio)}</p>`:''}${fee(p)}
+  ${p.bookable?`<button type="button" class="btn sm" style="justify-self:start;margin-top:6px" data-pb="${p.id}">Book with ${E(p.name.split(' ').slice(0,3).join(' '))}</button>`:`<a class="btn sm" style="justify-self:start;margin-top:6px;text-decoration:none" href="${wa(p)}" target="_blank" rel="noopener">Ask about booking</a>`}</div>`).join('')
+  :'<div class="card"><div class="mute">Our private practitioners will be listed here soon. Meanwhile, <a href="#team" data-go="team">meet our team</a> or <a href="#book" data-go="book">book a consultation</a>.</div></div>'}
+const chipB=(name,v,on,lab)=>`<button type="button" class="pb-chip" data-n="${name}" data-v="${E(v)}" aria-pressed="${on}">${E(lab||v)}</button>`;
+function pay(){if(!B.f)return{text:'',amount:0};const fs=(B.disc&&B.disc.fees)||B.f.fees;return B.c?fs[B.c]:{text:'',amount:0}}
+function form(){const f=B.f;if(!f){g.innerHTML='<div class="card"><div class="mute">Loading…</div></div>';return}
+ if(B.done){g.innerHTML=`<div class="card" style="grid-column:1/-1"><h3 style="margin:0">Thank you, your booking is sent ✓</h3><p>Your booking with <b>${E(f.name)}</b> is with The Reliable NutrAid. We check your payment and then connect you with ${E(f.name)}, who will contact you on WhatsApp to arrange your session.</p><button type="button" class="btn ghost" data-pbx="1">Back to the practitioners</button></div>`;return}
+ const P=pay(),acc=B.c?(f.accounts||{})[B.c]:'';
+ g.innerHTML=`<form class="card" id="pbF" style="grid-column:1/-1;display:grid;gap:12px" novalidate><div><span class="cm-tag">${E(f.prof)}</span><h3 style="margin:4px 0 0">Book a session with ${E(f.name)}</h3>
+  <div class="mute" style="font-size:.92rem">Independent practitioner. You pay The Reliable NutrAid; we confirm your payment and connect you with ${E(f.name)}.</div></div>
+  <div class="two" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><label>Full name *<input name="name" autocomplete="name" value="${E(B.v.name||'')}"></label><label>WhatsApp number with country code *<input name="whatsapp" type="tel" placeholder="+92 300 1234567" value="${E(B.v.whatsapp||'')}"></label>
+  <label>Email <span class="mute">(optional)</span><input name="email" type="email" value="${E(B.v.email||'')}"></label><label>Date of birth *<input name="dob" type="date" value="${E(B.v.dob||'')}"></label></div>
+  <div><b>Sex *</b><div class="pb-chips">${f.sexes.map(x=>chipB('sex',x,B.sex==x)).join('')}</div></div>
+  <div><b>Best time to contact you</b><div class="pb-chips">${['Morning','Afternoon','Evening','Any time'].map(x=>chipB('time',x,(B.time||'Any time')==x)).join('')}</div></div>
+  <label>What would you like help with? <span class="mute">(optional)</span><textarea name="note" maxlength="500" style="min-height:70px">${E(B.v.note||'')}</textarea></label>
+  <div><b>Where are you paying from? *</b><div class="pb-chips">${f.countries.map(x=>chipB('c',x,B.c==x,CN[x]||x)).join('')}</div></div>
+  <div><b>Discount code</b> <span class="mute">(if ${E(f.name)} gave you one)</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><input name="code" value="${E(B.code||'')}" placeholder="e.g. WELCOME10" style="max-width:220px;text-transform:uppercase"><button type="button" class="btn ghost sm" data-pbc="1">Apply</button></div>
+   ${B.disc?`<div style="color:#1f7a4d;margin-top:4px">✓ Code ${E(B.disc.code)}: ${B.disc.pct}% off</div>`:''}${B.cerr?`<div class="cm-err">${E(B.cerr)}</div>`:''}</div>
+  <div class="note" style="margin:0">${!B.c?'Choose where you are paying from to see the charges in your currency and the account details.':P.amount>0?`<b style="display:block;margin-bottom:4px">Pay ${E(P.text)}${B.disc?` <s class="mute" style="font-weight:400">${E(f.fees[B.c].text)}</s>`:''}</b>${acc?E(acc).replace(/\n/g,'<br>'):'For the account details, message us on WhatsApp <a href="https://wa.me/923254664221" target="_blank" rel="noopener">+92 325 466 4221</a>.'}`:'<b>Nothing to pay with your code.</b>'}</div>
+  ${B.c&&P.amount>0?`<label>Payment receipt (photo or PDF) *<input type="file" name="receipt" accept="image/*,application/pdf"></label>`:''}
+  <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="consent" style="width:auto;margin-top:4px"> <span>I agree to be contacted on WhatsApp about this booking, and I understand ${E(f.name)} is an independent practitioner who is fully responsible for my care.</span></label>
+  <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <div class="cm-err" id="pbErr">${E(B.err||'')}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">Send my booking</button><button type="button" class="btn ghost" data-pbx="1">Cancel</button></div></form>`}
+function keep(){const f=document.getElementById('pbF');if(!f)return;['name','whatsapp','email','dob','note'].forEach(k=>B.v[k]=f.elements[k].value);B.code=f.elements.code.value.trim().toUpperCase()}
+async function open(id,code){B={id,f:null,v:{},code:code||'',t0:Date.now()};form();try{const r=await fetch(API+'/private-booking/'+id);if(!r.ok)throw 0;B.f=await r.json();form();if(B.code)check();g.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){B=null;list()}}
+async function check(){if(!B.code){B.disc=null;B.cerr='';form();return}try{const r=await fetch(API+'/private-booking/'+B.id+'/code?code='+encodeURIComponent(B.code));const j=await r.json();if(!r.ok)throw new Error(j.detail||'This code is not valid');B.disc=j;B.cerr=''}catch(e){B.disc=null;B.cerr=e.message}form()}
+g.addEventListener('click',ev=>{const t=ev.target;let b;
+ if(b=t.closest('[data-pb]')){open(+b.dataset.pb,'');return}
+ if(t.closest('[data-pbx]')){B=null;list();return}
+ if(!B)return;
+ if(b=t.closest('.pb-chip')){keep();B[b.dataset.n]=b.dataset.v;form();return}
+ if(t.closest('[data-pbc]')){keep();check();return}});
+g.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target;if(f.id!='pbF')return;keep();const P=pay(),err=m=>{B.err=m;form()};
+ if(B.v.name.trim().length<2)return err('Please enter your full name');if(B.v.whatsapp.replace(/\D/g,'').length<9)return err('Please enter your WhatsApp number with the country code');
+ if(!B.v.dob)return err('Please enter your date of birth');if(!B.sex)return err('Please choose your sex');if(!B.c)return err('Choose where you are paying from');
+ if(B.code&&!B.disc)return err('Apply your discount code first, or clear it');
+ const rc=f.elements.receipt&&f.elements.receipt.files[0];if(P.amount>0&&!rc)return err('Please attach a picture of the payment receipt');if(!f.elements.consent.checked)return err('Please tick the box to agree');
+ const fd=new FormData();fd.append('data',JSON.stringify({name:B.v.name.trim(),whatsapp:B.v.whatsapp.trim(),email:B.v.email.trim(),dob:B.v.dob,sex:B.sex,time:B.time||'Any time',note:B.v.note.trim(),consent:true,website:f.elements.website.value,ms:Date.now()-B.t0}));
+ fd.append('practitioner_id',B.id);fd.append('pay_country',B.c);fd.append('code',B.disc?B.disc.code:'');if(rc&&P.amount>0)fd.append('receipt',rc,rc.name);
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+ try{const r=await fetch(API+'/private-booking',{method:'POST',body:fd});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(typeof j.detail=='string'?j.detail:'Something went wrong. Please try again');B.done=true;B.err='';form()}catch(e){btn.disabled=false;btn.textContent='Send my booking';err(e.message)}});
+fetch(API+'/private-practitioners').then(r=>r.ok?r.json():null).then(j=>{if(!j){g.innerHTML='<div class="card"><div class="mute">The list could not be loaded. Please try again later, or <a href="#book" data-go="book">book a consultation</a>.</div></div>';return}
+ L=j.items;const bk=+Q.get('book');if(bk&&L.some(p=>p.id==bk&&p.bookable)){if(typeof go=='function')try{go('practitioners')}catch(e){}open(bk,(Q.get('code')||'').toUpperCase())}else list()}).catch(()=>{})})();
 </script>
 </body>
 </html>
