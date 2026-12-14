@@ -1102,7 +1102,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
     <h2>Private Workspace: run your private patients on The Reliable NutrAid CRM</h2>
     <p style="background:#fff4e0;color:#6b4300;border-left:4px solid #c58a00;padding:10px 14px;border-radius:10px"><b>Please note: The Reliable NutrAid will not provide you with patients.</b> The Private Workspace is for your own private patients, whom you bring yourself. Your patients can book you directly on our website at your charges, with your own discount codes.</p>
     <p>Register once, get your own private workspace, and see your own patients from any country. Only you can open your patients' records. Your first 5 consultations are 100% yours (a first consultation or a follow-up, with any patient); after that you keep 70% of every payment.</p>
-    <div class="cp-meta"><span><b>Annual registration</b> · instalments available</span><span><b>60-minute</b> one-on-one CRM training included</span><span><b>Online</b> · any country</span></div>
+    <div class="cp-meta"><span><b>Annual registration</b> · pay in full (discounted) or in monthly instalments</span><span><b>60-minute</b> one-on-one CRM training included</span><span><b>Online</b> · any country</span></div>
   </div>
   <div class="cp">
     <div class="cp-main">
@@ -1148,7 +1148,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
         <div class="cps">
           <div style="--c:#e04038"><em>Step 1</em><b>Register</b><span>Choose your country, fill in your details and upload your documents on the registration form.</span></div>
           <div style="--c:#3a4cb0"><em>Step 2</em><b>Review and approval</b><span>Our team reviews your documents and sends you the payment details on WhatsApp.</span></div>
-          <div style="--c:#25813a"><em>Step 3</em><b>Pay and sign in</b><span>Pay the annual fee in full or in instalments. You receive your login and accept the private practice agreement.</span></div>
+          <div style="--c:#25813a"><em>Step 3</em><b>Pay and sign in</b><span>Pay the annual fee in full (discounted) or in monthly instalments. You receive your login and accept the private practice agreement.</span></div>
           <div style="--c:#e0a100"><em>Step 4</em><b>Training, then your patients</b><span>Book your 60-minute CRM training and start seeing your own patients.</span></div>
         </div></div>
 
@@ -1166,7 +1166,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
       <div class="cpx rv cp-faq"><h2><i>6</i>Common questions</h2>
         <details><summary>Who can register?</summary><p>Qualified dietitians, doctors, psychologists and physiotherapists with a degree in their own field, from any country.</p></details>
         <details><summary>Is the registration fee yearly?</summary><p>Yes. It is paid when you join and then every year. Your workspace stays active while the fee is paid.</p></details>
-        <details><summary>Can I pay in instalments?</summary><p>Yes. The instalment plan is shown next to the fee, in your currency.</p></details>
+        <details><summary>Can I pay in instalments?</summary><p>Yes. You choose one of two options: pay the annual fee in full at a discounted price, or pay in monthly instalments (the first on registration). Both prices are shown next to the fee, in your currency.</p></details>
         <details><summary>When do I pay?</summary><p>After your documents are reviewed. The team sends you the account details on WhatsApp.</p></details>
         <details><summary>Who can see my patients' records?</summary><p>Only you. Your private patients' records are not shared with the rest of the team.</p></details>
         <details><summary>How do I get started with the CRM?</summary><p>Every new member gets a 60-minute one-on-one training session, booked from their own login after approval.</p></details>
@@ -2245,8 +2245,11 @@ b.hidden=false}).catch(()=>{});
 (()=>{const C={Other:'USD',Pakistan:'PKR',India:'INR',UAE:'AED'};let F=null,cur='Other';const cc=document.getElementById('pwCur');if(!cc)return;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function draw(){cc.innerHTML=Object.entries(C).map(([k,c])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${c}</button>`).join('');
- const f=F&&F.fees&&F.fees[cur];document.getElementById('pwPrice').innerHTML=(f?esc(f.fee_text):'—')+'<small>Annual registration fee</small>';
- document.getElementById('pwInst').innerHTML=f&&f.inst_on&&f.inst.length?'Or in '+f.inst.length+' instalments: '+f.inst.map(i=>`${esc(i.text)} <span style="opacity:.8">(${esc(i.when||i.label)})</span>`).join(' + '):''}
+ const f=F&&F.fees&&F.fees[cur],disc=f&&f.disc>0&&f.inst_on;
+ document.getElementById('pwPrice').innerHTML=(f?esc(disc?f.full_text:f.fee_text):'—')+`<small>${disc?'Annual fee, paid in full · you save '+esc(f.disc_text):'Annual registration fee'}</small>`;
+ const L=f&&f.inst_on?f.inst:[],same=L.length>1&&L.slice(0,-1).every(i=>i.text==L[0].text);
+ document.getElementById('pwInst').innerHTML=L.length?`<div style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px"><b style="color:var(--ink,inherit)">Or pay in instalments: ${esc(f.fee_text)} a year</b><br>`+
+  (same?`${L.length} monthly payments of ${esc(L[0].text)}${L[L.length-1].text!=L[0].text?` (last one ${esc(L[L.length-1].text)})`:''}, the first on registration`:L.map(i=>`${esc(i.text)} <span style="opacity:.8">(${esc(i.when||i.label)})</span>`).join(' + '))+'</div>':''}
 cc.addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(b){cur=b.dataset.k;draw()}});
 draw();fetch('https://crm.trnorg.com/api/v1/public/workspace').then(r=>r.ok?r.json():null).then(j=>{if(j){F=j;draw()}}).catch(()=>{})})();
 </script>
