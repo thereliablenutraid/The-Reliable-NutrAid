@@ -1177,6 +1177,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
     <aside class="cp-card" aria-label="Registration fee">
       <div class="cp-cur" id="pwCur" role="group" aria-label="Currency"></div>
       <div class="cp-price" id="pwPrice">—<small>Annual registration fee</small></div>
+      <div class="cp-early" id="pwDisc"></div>
       <div id="pwInst" class="mute" style="font-size:.9rem"></div>
       <div class="mute" style="font-size:.9rem;margin-top:6px">You pay after your documents are reviewed.</div>
       <a class="btn" href="https://crm.trnorg.com/workspace" target="_blank" rel="noopener">Open the Private Clinic registration form</a>
@@ -2246,7 +2247,8 @@ b.hidden=false}).catch(()=>{});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function draw(){cc.innerHTML=Object.entries(C).map(([k,c])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${c}</button>`).join('');
  const f=F&&F.fees&&F.fees[cur],disc=f&&f.disc>0&&f.inst_on;
- document.getElementById('pwPrice').innerHTML=(f?esc(disc?f.full_text:f.fee_text):'—')+`<small>${disc?'Annual fee, paid in full · you save '+esc(f.disc_text):'Annual registration fee'}</small>`;
+ document.getElementById('pwPrice').innerHTML=(f?esc(disc?f.full_text:f.fee_text):'—')+`<small>${disc?'Annual fee, paid in full':'Annual registration fee'}</small>`;
+ document.getElementById('pwDisc').textContent=disc?`Full-payment offer: ${f.disc_text} off. Pay ${f.full_text} instead of ${f.fee_text} when you pay the year in full.`:'';
  const L=f&&f.inst_on?f.inst:[],same=L.length>1&&L.slice(0,-1).every(i=>i.text==L[0].text);
  document.getElementById('pwInst').innerHTML=L.length?`<div style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px"><b style="color:var(--ink,inherit)">Or pay in instalments: ${esc(f.fee_text)} a year</b><br>`+
   (same?`${L.length} monthly payments of ${esc(L[0].text)}${L[L.length-1].text!=L[0].text?` (last one ${esc(L[L.length-1].text)})`:''}, the first on registration`:L.map(i=>`${esc(i.text)} <span style="opacity:.8">(${esc(i.when||i.label)})</span>`).join(' + '))+'</div>':''}
