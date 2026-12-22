@@ -704,6 +704,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
 #v-academy>.wrap>.head.ac-head{gap:18px;padding-top:28px}
 #v-academy>.wrap>.head.ac-head>*{max-width:none}
 .ac-intake{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.92rem;color:#e6eaff}
+div.c9ext{background:#c4322b;color:#fff;font-weight:700;text-align:center;padding:10px 18px;border-radius:14px;margin:0 0 10px}div.cp-ext{font-size:.88rem;padding:7px 12px;border-radius:10px;margin:0}.c9ext[hidden]{display:none}
 .ac-intake b{color:#fff}.ac-dl{color:var(--mint);font-weight:700;text-decoration:none;white-space:nowrap}.ac-dl:hover{text-decoration:underline}
 .ach{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:center}
 .ach-l{display:grid;gap:14px;align-content:start}.ach-l>*{margin:0}
@@ -1006,6 +1007,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
 
 <section class="view" id="v-academy" data-title="Academy"><div class="wrap">
   <div class="head ac-head">
+    <div class="c9ext" role="status">The deadline has been extended till 2 January.</div>
     <div class="ac-intake"><span><b>Admissions open</b> for the January 2027 intake · Apply by <b class="c9dead">Saturday, 2 January 2027</b></span><a class="ac-dl" href="TRN-9-month-course-brochure.pdf" download>Download the brochure ↓</a></div>
     <div class="ach">
       <div class="ach-l">
@@ -1025,6 +1027,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
         <div class="cp-pay" id="cpPay"></div>
         <div class="mute" style="font-size:.9rem" id="cpNote">Instalments available · Application fee USD 3.6 (adjusted in the course fee)</div>
         <div class="cp-dl">Apply by <span class="c9dead">Saturday, 2 January 2027</span></div>
+        <div class="cp-ext c9ext">The deadline has been extended till 2 January.</div>
         <a class="btn" href="https://crm.trnorg.com/apply" target="_blank" rel="noopener">Open the 9-month course form</a>
         <a class="btn ghost" href="https://crm.trnorg.com/ask?free=1" target="_blank" rel="noopener">Have a question? Book a free consultation</a>
       </aside>
@@ -2317,7 +2320,7 @@ draw();
 fetch('https://crm.trnorg.com/api/v1/public/apply-settings').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(j.raw)R={...R,...j.raw};
 if(j.outlines)Object.entries(j.outlines).forEach(([k,o])=>{if(CPS[k]&&Array.isArray(o)&&o.length)CPS[k][1]=o});cpSpecDraw();
 const f=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/^(\w+) /,'$1, ');
-if(j.dates){document.querySelectorAll('.c9start').forEach(x=>x.textContent=f(j.dates.start));document.querySelectorAll('.c9dead').forEach(x=>x.textContent=f(j.dates.deadline))}
+if(j.dates){document.querySelectorAll('.c9start').forEach(x=>x.textContent=f(j.dates.start));document.querySelectorAll('.c9dead').forEach(x=>x.textContent=f(j.dates.deadline));document.querySelectorAll('.c9ext').forEach(x=>x.hidden=j.dates.deadline!=='2027-01-02'||!!j.closed)}
 if(j.crm_month){const m=j.crm_month,t=x=>{let[h,mi]=x.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+':'+String(mi).padStart(2,'0')+' '+ap};document.getElementById('c9crm').textContent=`${m.days}, ${t(m.start)} – ${t(m.end)}`}
 draw()}).catch(()=>{})})();
 </script>
