@@ -705,7 +705,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
 #v-academy>.wrap>.head.ac-head>*{max-width:none}
 .ac-intake{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.92rem;color:#e6eaff}
 .ac-intake b{color:#fff}.ac-dl{color:var(--mint);font-weight:700;text-decoration:none;white-space:nowrap}.ac-dl:hover{text-decoration:underline}
-.ach{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+.ach{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:center}
 .ach-l{display:grid;gap:14px;align-content:start}.ach-l>*{margin:0}
 .ach-l h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08}
 .ac-start{color:var(--mint);font-weight:600;font-size:.98rem}.ac-start b{color:#fff}
@@ -1006,12 +1006,12 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
 
 <section class="view" id="v-academy" data-title="Academy"><div class="wrap">
   <div class="head ac-head">
-    <div class="ac-intake"><span><b>Admissions open</b> for the January 2027 intake · Apply by <b class="c9dead">Friday, 25 December 2026</b></span><a class="ac-dl" href="TRN-9-month-course-brochure.pdf" download>Download the brochure ↓</a></div>
+    <div class="ac-intake"><span><b>Admissions open</b> for the January 2027 intake · Apply by <b class="c9dead">Saturday, 2 January 2027</b></span><a class="ac-dl" href="TRN-9-month-course-brochure.pdf" download>Download the brochure ↓</a></div>
     <div class="ach">
       <div class="ach-l">
         <p class="eyebrow">The Reliable NutrAid Academy</p>
         <p class="pro-note">For healthcare professionals · Looking for care for yourself? <a href="#book" data-go="book">Book a consultation</a></p>
-        <p class="ac-start">Starts <b class="c9start">Monday, 4 January 2027</b> · Applications close <b class="c9dead">Friday, 25 December 2026</b></p>
+        <p class="ac-start">Starts <b class="c9start">Monday, 4 January 2027</b> · Applications close <b class="c9dead">Saturday, 2 January 2027</b></p>
         <h1>9-month course: CRM-based Nutrition Care Process and specialisation</h1>
         <p class="mute">Learn the full Nutrition Care Process (ADIME) on a real clinical CRM, specialise in one area for six months, then practise with real patients under a dietitian mentor. For qualified dietitians, Nutrition/Dietetics graduates and current Bachelor's students. Taught live online.</p>
         <div class="ac-btns"><a class="btn ac-light" href="TRN-9-month-course-brochure.pdf" download>Download the brochure</a><a class="btn ac-out" href="https://crm.trnorg.com/apply" target="_blank" rel="noopener">Apply now</a></div>
@@ -1024,7 +1024,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
         <div class="cp-early" id="cpEarly"></div>
         <div class="cp-pay" id="cpPay"></div>
         <div class="mute" style="font-size:.9rem" id="cpNote">Instalments available · Application fee USD 3.6 (adjusted in the course fee)</div>
-        <div class="cp-dl">Apply by <span class="c9dead">Friday, 25 December 2026</span></div>
+        <div class="cp-dl">Apply by <span class="c9dead">Saturday, 2 January 2027</span></div>
         <a class="btn" href="https://crm.trnorg.com/apply" target="_blank" rel="noopener">Open the 9-month course form</a>
         <a class="btn ghost" href="https://crm.trnorg.com/ask?free=1" target="_blank" rel="noopener">Have a question? Book a free consultation</a>
       </aside>
@@ -1035,7 +1035,7 @@ header.top.open .mb span{background:transparent}header.top.open .mb span::before
     <div><small>Certificate</small><b>Certificates of participation and attendance</b><span>Skills course · not accredited, not a licence</span></div>
     <div><small>Duration</small><b>9 months</b><span>1 month CRM training · 6 months specialisation · 2 months supervised practice</span></div>
     <div><small>Entry requirements</small><b>Bachelor's in Nutrition/Dietetics</b><span>Completed or in progress · Master's in any subject</span></div>
-    <div><small>Start date</small><b class="c9start">Monday, 4 January 2027</b><span>Apply by <span class="c9dead">Friday, 25 December 2026</span></span></div>
+    <div><small>Start date</small><b class="c9start">Monday, 4 January 2027</b><span>Apply by <span class="c9dead">Saturday, 2 January 2027</span></span></div>
     <div><small>Delivery</small><b>Live online, Dubai time</b><span>Month 1: <span id="c9crm">Monday–Friday, 6:00–9:00 pm</span> · then one class a week</span></div>
   </div>
 
@@ -2307,7 +2307,7 @@ const money=(k,v)=>C[k]+' '+Number(v).toLocaleString('en-US',{maximumFractionDig
 function draw(){const btns=Object.entries(C).map(([k,c])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${c}</button>`).join('');cc.innerHTML=btns;const ac=document.getElementById('acCur');if(ac)ac.innerHTML=btns;
 const T=+R.totals[cur]||0,n=Math.max(1,+R.instalments||1),off=+((R.full_off||{})[cur])||0,o=R.offer||{},per=cur==='Other'?Math.round(T/n*100)/100:Math.round(T/n);
 document.getElementById('cpPay').innerHTML=`<div><span>${n>1?n+' monthly instalments':'One payment'}</span><b>${money(cur,per)}${n>1?' / month':''}</b></div>`+(off>0?`<div class="hi"><span>Pay in full and save ${money(cur,off)}</span><b>${money(cur,T-off)}</b></div>`:'')+(o.on?`<div class="hi"><span>Bring ${o.students} students</span><b>${+o.percent}% off</b></div>`:'');
-const g=document.getElementById('acFeeGrid');if(g)g.innerHTML=`<div style="--c:#1f2a7a"><small>Total course fee</small><b>${money(cur,T)}</b><span>Full 9 months, every specialisation. Includes the application fee of ${money(cur,R.fees[cur])}.</span></div>`+(n>1?`<div style="--c:#3a4cb0"><small>Monthly instalments</small><b>${money(cur,per)} × ${n}</b><span>Pay ${n} equal monthly instalments, one each month of the course.</span></div>`:'')+(off>0?`<div style="--c:#1F8A47"><small>Pay in full</small><b>${money(cur,T-off)}</b><span>Save ${money(cur,off)} when you pay the whole course fee at once.</span></div>`:'')+(o.on?`<div style="--c:#e04038"><small>Bring ${o.students} students</small><b>${+o.percent}% off</b><span>Bring ${o.students} students to the course and get ${+o.percent}% off your course fee.</span></div>`:'');
+const g=document.getElementById('acFeeGrid');if(g)g.innerHTML=`<div style="--c:#1f2a7a"><small>Total course fee</small><b>${money(cur,T)}</b><span>Full 9 months, every specialisation. Includes the application fee of ${money(cur,R.fees[cur])}.</span></div>`+(n>1?`<div style="--c:#3a4cb0"><small>Monthly instalments</small><b>${money(cur,per)} × ${n}</b><span>Pay ${n} equal monthly instalments, one each month of the course.</span></div>`:'')+(off>0?`<div style="--c:#1F8A47"><small>Pay in full</small><b>${money(cur,T-off)}</b><span>Save ${money(cur,off)} when you pay the whole course fee at once.</span></div>`:'')+((R.early||{}).on&&+(R.early||{}).left>0?`<div style="--c:#e0a100"><small>Early-bird offer</small><b>${R.early.kind==='percent'?(+R.early.value)+'% off':money(cur,(R.early.values||{})[cur]||0)+' off'}</b><span>For the first ${+R.early.first||''} applicants · ${+R.early.left} place${+R.early.left>1?'s':''} left.</span></div>`:'')+(o.on?`<div style="--c:#e04038"><small>Bring ${o.students} students</small><b>${+o.percent}% off</b><span>Bring ${o.students} students to the course and get ${+o.percent}% off your course fee.</span></div>`:'');
 document.getElementById('cpPrice').innerHTML=money(cur,R.totals[cur])+'<small>Total course fee · full 9 months</small>';
 document.getElementById('cpNote').textContent=`Application fee ${money(cur,R.fees[cur])}, adjusted in the course fee`;
 const e=R.early||{},left=+e.left||0;document.getElementById('cpEarly').textContent=e.on&&left>0?`Early-bird offer: ${e.kind==='percent'?(+e.value)+'% off':money(cur,(e.values||{})[cur]||0)+' off'} the course fee for the first applicants. ${left} place${left>1?'s':''} left.`:''}
